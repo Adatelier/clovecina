@@ -24,3 +24,44 @@ body.type-product .basic-description .clv-reading-cart:has(+ .custom-add-to-cart
 #navigation .navigation-in > .menu-level-1 > .menu-item-815:is(:hover,:focus-within) > .menu-level-2 {display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto;min-width:245px}
 }
 @media(min-width:1100px){#navigation .navigation-in>.menu-level-1>.menu-item-29{margin-inline-start:14px}#navigation .navigation-in .menu-item-815 .menu-item-807 .menu-image img{content:url("https://www.clovecinahra.sk/user/documents/upload/clovecina-deti-ostra.jpg");object-fit:cover}}
+
+/* Christmas submenu: desktop dropdown, preserving native open/close state. */
+@media (min-width:1100px) {
+  #navigation .navigation-in > .menu-level-1 > .menu-item-815 > .menu-level-2 {
+    width:190px!important;
+    min-width:190px!important;
+    max-width:190px!important;
+    padding:0!important;
+    gap:0!important;
+    background:#fff!important;
+    border:2px solid #000!important;
+    border-radius:15px!important;
+    box-shadow:none!important;
+    box-sizing:border-box!important;
+    overflow:hidden;
+  }
+  #navigation .navigation-in > .menu-level-1 > .menu-item-815:is(:hover,:focus-within,.g) > .menu-level-2 {
+    display:flex!important;
+    flex-direction:column!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto;
+    min-width:190px!important;
+  }
+  #navigation .navigation-in > .menu-level-1 > .menu-item-815 > .menu-level-2 .menu-image {display:none!important}
+  #navigation .navigation-in > .menu-level-1 > .menu-item-815 > .menu-level-2 > li {
+    display:block!important;width:100%!important;
+    margin:0!important;padding:0!important;border:0!important;
+    float:none!important;max-width:none!important;
+  }
+  #navigation .navigation-in > .menu-level-1 > .menu-item-815 > .menu-level-2 > li > div {
+    width:100%!important;padding:0!important;margin:0!important;
+  }
+  #navigation .navigation-in > .menu-level-1 > .menu-item-815 > .menu-level-2 > li > div > a {
+    display:flex!important;align-items:center;
+    min-height:60px;padding:12px!important;font-size:15px;
+    line-height:1.25;color:#222;white-space:normal!important;
+    text-align:left;box-sizing:border-box;background:transparent;
+  }
+  #navigation .navigation-in > .menu-level-1 > .menu-item-815 > .menu-level-2 > li > div > a:hover {background:#faf8f0}
+}
