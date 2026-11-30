@@ -2047,7 +2047,11 @@ function repositionHP() {
   // }
 
   if ($(".js-slider-magazine").length) {
-    initMagazineSlider();
+    if (new URLSearchParams(location.search).get("clv-init") === "0") {
+      initMagazineSlider();
+    } else {
+      initSliderNearViewport(".js-slider-magazine", initMagazineSlider);
+    }
   }
 
   if ($(".js-slider-magazine-gastro").length) {
