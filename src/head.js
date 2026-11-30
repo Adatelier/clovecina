@@ -6,6 +6,7 @@
   const selector = '.product img[data-src], .product img[data-micro-image]';
   const attrs = ['data-src', 'data-micro-image'];
   function optimize(img) {
+    if (!img.hasAttribute('data-src') && !img.hasAttribute('data-micro-image')) return;
     if (!img.matches(selector) || img.closest('.p-image, .p-thumbnails, .jt-youtube, .advanced-order')) return;
     if (img.closest('picture') || img.getAttribute('srcset') || img.getAttribute('data-srcset')) return;
     const src = (img.getAttribute('src') || '').trim();
@@ -34,7 +35,14 @@
       if (r.type === 'attributes') {
         if (r.target instanceof HTMLImageElement) optimize(r.target);
       } else {
-        for (const node of r.addedNodes) scan(node);
+        for (const node of r.addedNodes) {
+          if (node.nodeType !== 1) continue;
+          if (node.tagName === 'IMG') {
+            optimize(node);
+          } else if (node.childElementCount) {
+            scan(node);
+          }
+        }
       }
     }
   });
