@@ -328,7 +328,7 @@ function fixYoutubeVideos() {
   }
   const config = {
     visibleRatio: 0.3,
-    preloadDistance: 1200, // Pixels before the viewport: prepare one player early.
+    preloadDistance: 200, // Prepare only when the visitor approaches the video.
     unloadDelay: 1200,
   };
   const records = new Map();
@@ -733,7 +733,7 @@ function fixYoutubeVideos() {
       record.wanted = record === best;
       if (wasWanted && !record.wanted) record.userPaused = false;
     });
-    const target = best || nearest;
+    const target = best || (window.scrollY > 0 ? nearest : null);
     if (active && active !== target) {
       if (target || document.hidden) unload(active);
       else pause(active);
