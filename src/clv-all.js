@@ -3809,7 +3809,20 @@ var detailParameterText="Parametry",detailProductArrows=true,detailProductArrows
 var appGalleryItems=[1,2,3,4].map(function(i){var u='/user/documents/upload/sablona/app/app-'+i+'.webp';return{src:u,thumb:u,subHtml:'<h4>Aplikácia</h4>'}});
 ;
 jQuery(function($){$('#continue-order-button').clone().removeAttr('id').addClass('mobile-cart-continue').insertAfter('body.mobile .cart-table');$('<div class="text-center txt-c margin-top-2"><a href="/vsetky/" class="btn-link-fill hp-cta">To chcem aj pre nás.</a></div>').insertBefore('body.in-index .hp-questions-section')});
-jQuery(function($){var t;function art(){$('.cart-empty .row.empty-cart-boxes').replaceWith('<h2>Vyberte si z našej ponuky</h2><div class="mjs-articles" data-category="/vsetky/"></div>');$('.mjs-articles[data-category]').each(function(){var c=$(this);if(c.data('productsLoaded'))return;c.data('productsLoaded',true);c.addClass('products products-page products-block').load(c.attr('data-category')+' #products > .product:lt(4)',function(){$(this).find('img[data-src]').each(function(){this.src=this.getAttribute('data-src')})})})}art();new MutationObserver(function(){clearTimeout(t);t=setTimeout(art,100)}).observe(document.body,{childList:true,subtree:true})});
+jQuery(function($){var t;function art(){$('.cart-empty .row.empty-cart-boxes').replaceWith('<h2>Vyberte si z našej ponuky</h2><div class="mjs-articles" data-category="/vsetky/"></div>');$('.mjs-articles[data-category]').each(function(){var c=$(this);if(c.data('productsLoaded'))return;c.data('productsLoaded',true);c.addClass('products products-page products-block').load(c.attr('data-category')+' #products > .product:lt(4)',function(){$(this).find('img[data-src]').each(function(){this.src=this.getAttribute('data-src')})})})}art();
+var clvArticleSelector='.mjs-articles[data-category],.cart-empty .row.empty-cart-boxes';
+function scheduleArticles(){clearTimeout(t);t=setTimeout(art,100)}
+new MutationObserver(function(records){
+  if(new URLSearchParams(location.search).get('clv-observer')==='0'){scheduleArticles();return}
+  for(var record of records){
+    for(var node of record.addedNodes){
+      if(node.nodeType===1&&(node.matches(clvArticleSelector)||node.querySelector(clvArticleSelector))){scheduleArticles();return}
+    }
+    if(record.target.nodeType===1&&record.target.closest('.cart-empty')){scheduleArticles();return}
+  }
+}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('ShoptetDOMContentLoaded',scheduleArticles);
+document.addEventListener('ShoptetDOMPageContentLoaded',scheduleArticles)});
 (function(){var D=document,B=D.body;function deb(f){var r=0;return function(){if(!r)r=requestAnimationFrame(function(){r=0;f()})}}function watch(t,f){new MutationObserver(deb(f)).observe(t,{childList:true,subtree:true,characterData:true});f()}watch(D.documentElement,function(){D.querySelectorAll('h1,h2,h3').forEach(function(h){if(h.textContent.trim()!=='Možnosti doručenia')return;var x=h.parentElement;while(x&&x!==B){if(x.textContent.includes('Z-box')&&x.textContent.includes('Kuriér DPD'))break;x=x.parentElement}if(!x||x===B)return;x.querySelectorAll('p,div,strong,span').forEach(function(e){if(e.textContent.trim()==='Dopravu máte zadarmo!')e.style.display='none'})})});D.addEventListener('DOMContentLoaded',function(){window.firstTime=false},true);if(B.matches('.type-detail,.id--9')){var dn='nedeľa pondelok utorok streda štvrtok piatok sobota'.split(' '),sel='.delivery-time>span,.delivery-time strong,.delivery-time b'+(B.classList.contains('id--9')?',strong,b':'');watch(B,function(){B.querySelectorAll(sel).forEach(function(e){var m=e.textContent.trim().match(/^(\d+)\.\s*(\d+)\.\s*(\d{4})$/);if(m&&(e.closest('.delivery-time')||/Doručenie možné do/i.test(e.parentElement.textContent)))e.textContent=dn[new Date(+m[3],m[2]-1,+m[1],12).getDay()]+' '+m[1]+'. '+m[2]+'. '+m[3]})})}})();
 ;
 (() => {
