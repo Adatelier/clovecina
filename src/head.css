@@ -1,0 +1,26 @@
+body.type-product #clv-product-sticky { display: none !important; }
+body.type-product.id-694 :is(#product-detail-form .add-to-cart-button, .basic-description .custom-add-to-cart button.btn-conversion, .basic-description .clv-reading-cart button.btn-conversion) { border-radius:12px !important; }
+body.type-product :is(#product-detail-form .add-to-cart-button,.basic-description .custom-add-to-cart button.btn-conversion,.basic-description .clv-reading-cart button.btn-conversion) {border-radius:12px!important}
+body.type-product .basic-description :is(#clv-uni1-hodnotenia,section[id$="-hodnotenia"],section:has(>figure>figcaption+blockquote)),body.type-product .rate-wrapper:has(.vote-wrap) {background:#e3eae5!important;color:#222!important;border-radius:18px;padding:clamp(16px,3vw,30px)}
+body.type-product .basic-description :is(#clv-uni1-hodnotenia,section[id$="-hodnotenia"],section:has(>figure>figcaption+blockquote)) figure:has(blockquote),body.type-product .rate-wrapper .vote-wrap {background:#fff!important;color:#222!important;border:1px solid #a8b5ac!important;border-radius:14px!important;margin:0 0 16px!important;padding:16px!important;box-shadow:none!important}
+body.type-product #ratingsList {background:#e3eae5!important;color:#222!important;border-radius:18px;padding:clamp(16px,3vw,30px)}
+body.type-product #ratingsList .vote-wrap {background:#fff!important;color:#222!important;border:1px solid #a8b5ac!important;border-radius:14px!important;margin:0 0 16px!important;padding:16px!important;box-shadow:none!important}
+body.type-product .p-short-description ul.book-facts {padding-inline-start:0!important;margin-inline-start:0!important}
+@media(min-width:900px){#clv-rodicia-ukazky .teen-topics{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important}#clv-rodicia-ukazky .teen-topic{grid-row:auto!important;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)!important;grid-template-rows:auto auto 1fr!important;gap:6px 20px!important;align-items:start}#clv-rodicia-ukazky .teen-topic>:is(h3,p){grid-column:1;margin:0}#clv-rodicia-ukazky .family-card-previews{grid-column:2;grid-row:1/4;grid-template-columns:repeat(2,minmax(0,1fr));align-self:center}#clv-rodicia-ukazky .family-card-previews img{width:100%;height:auto}}
+body.id-815 #content .subcategories.with-image a > .image{display:block;width:100%;aspect-ratio:9/10;overflow:hidden}body.id-815 #content .subcategories.with-image a > .image > img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center!important;margin:0!important}
+body.id-815 #content .subcategories.with-image a{justify-content:flex-start!important;}
+body.id-815 #content .subcategories.with-image a > .image{flex:0 0 auto!important;}
+body.id-815 #content .subcategories.with-image a[href="/pre-deti-a-tinedzerova/"] > .image img{object-position:center bottom!important}
+body.id-815 #content .subcategories.with-image a[href="/pre-deti-a-tinedzerova/"] > .image img{content:url("https://www.clovecinahra.sk/user/documents/upload/clovecina-deti-ostra.jpg")!important}
+body.type-product .p-to-cart-block .add-to-cart-button,body.type-product .custom-add-to-cart .btn.btn-conversion,body.type-product .clv-reading-cart .btn.btn-conversion{font-family:GTSuperText-Bold,Arial,sans-serif!important;border-radius:12px!important}
+body.type-product .p-to-cart-block .add-to-cart-button::before,body.type-product .custom-add-to-cart .btn.btn-conversion::before,body.type-product .clv-reading-cart .btn.btn-conversion::before{content:""!important;font-family:clovecina!important;font-weight:normal;margin-inline-end:.55em}
+body.type-product .basic-description .clv-reading-cart:has(+ .custom-add-to-cart),body.type-product .basic-description .custom-add-to-cart + .clv-reading-cart:not(:last-child),body.type-product .basic-description .custom-add-to-cart:has(+ .clv-reading-cart:last-child){display:none!important}
+#navigation .navigation-in > .menu-level-1 > .menu-item-815 > a b{font-family:GTSuperText-Bold,Arial,sans-serif!important}
+#navigation .navigation-in > .menu-level-1 > .menu-item-815 > a b::before{content:"🎄";margin-inline-end:.35em;font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
+@media (min-width:1100px) {
+#navigation .navigation-in > .menu-level-1 > .menu-item-815 > a{white-space:nowrap}
+#navigation .navigation-in > .menu-level-1 > .menu-item-815 {margin-inline-end:8px}
+#navigation .navigation-in > .menu-level-1 > .menu-item-815 > a::after {content:"▾";margin-inline-start:.3em}
+#navigation .navigation-in > .menu-level-1 > .menu-item-815:is(:hover,:focus-within) > .menu-level-2 {display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto;min-width:245px}
+}
+@media(min-width:1100px){#navigation .navigation-in>.menu-level-1>.menu-item-29{margin-inline-start:14px}#navigation .navigation-in .menu-item-815 .menu-item-807 .menu-image img{content:url("https://www.clovecinahra.sk/user/documents/upload/clovecina-deti-ostra.jpg");object-fit:cover}}
