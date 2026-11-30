@@ -62,3 +62,50 @@ if(location.pathname==='/darceky-pre-nu/')document.addEventListener('DOMContentL
  if(cards.length===order.length&&order.every(code=>cards.some(card=>id(card)===code)))list.append(...order.map(code=>cards.find(card=>id(card)===code)));
 },{once:true});
 document.querySelector(".p-main-image.cloud-zoom")?.classList.remove("cloud-zoom");
+
+
+/* Opt-in product rendering experiment. Preserve actual section heights. */
+(function () {
+  if (new URLSearchParams(location.search).get('clv-render') !== '1') return;
+  if (!CSS.supports('content-visibility', 'auto')) return;
+  function init() {
+    if (!document.body.classList.contains('type-product')) return;
+    const root = document.querySelector('.basic-description #clv-uni1-popis');
+    if (!root) return;
+    const excluded = 'iframe,video,[data-youtube-src],.swiper-container,.swiper-wrapper,.carousel,form,details,[contenteditable],.sticky';
+    const sections = Array.from(root.querySelectorAll(':scope > section')).filter(el =>
+      !el.matches(excluded) && !el.querySelector(excluded));
+    const selected = sections.filter(el => {
+      const r = el.getBoundingClientRect();
+      return r.top > innerHeight * 2 && r.height > 100 &&
+        Array.from(el.querySelectorAll('img')).every(img => img.complete && img.naturalWidth > 0) &&
+        getComputedStyle(el).position === 'static';
+    }).map(el => {
+      const c = getComputedStyle(el);
+      const h = el.getBoundingClientRect().height -
+        ['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((sum,k)=>sum+(parseFloat(c[k])||0),0);
+      return {el,h:Math.max(0,h),old:el.style.getPropertyValue('contain-intrinsic-size'),priority:el.style.getPropertyPriority('contain-intrinsic-size')};
+    });
+    for (const {el,h} of selected) {
+      el.style.setProperty('contain-intrinsic-size','auto none auto '+h+'px');
+      el.style.setProperty('content-visibility','auto');
+      el.dataset.clvRenderOptimized='1';
+    }
+    function reset() {
+      for (const {el,old,priority} of selected) {
+        el.style.removeProperty('content-visibility');
+        if(old) el.style.setProperty('contain-intrinsic-size',old,priority);
+        else el.style.removeProperty('contain-intrinsic-size');
+        delete el.dataset.clvRenderOptimized;
+      }
+    }
+    window.addEventListener('resize',reset,{once:true});
+    window.addEventListener('beforeprint',reset,{once:true});
+  }
+  function schedule() {
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(init);
+    else init();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',schedule,{once:true});
+  else schedule();
+})();
