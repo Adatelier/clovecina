@@ -64,48 +64,100 @@ if(location.pathname==='/darceky-pre-nu/')document.addEventListener('DOMContentL
 document.querySelector(".p-main-image.cloud-zoom")?.classList.remove("cloud-zoom");
 
 
-/* Opt-in product rendering experiment. Preserve actual section heights. */
+
+/* Universal product description rendering: conservative, reversible containment. */
 (function () {
-  if (new URLSearchParams(location.search).get('clv-render') !== '1') return;
-  if (!CSS.supports('content-visibility', 'auto')) return;
+  if (new URLSearchParams(location.search).get('clv-render') === '0') return;
+  if (!window.CSS || !CSS.supports('content-visibility','auto') ||
+      !CSS.supports('contain-intrinsic-size','auto none auto 100px')) return;
+  const excluded = [
+    'iframe','video','audio','embed','object','canvas','script','style',
+    '[data-youtube-src]','.jt-youtube','[class*="youtube" i]',
+    '[id*="video" i]','[id*="videa" i]','[class*="video" i]',
+    '.swiper','.swiper-container','.swiper-wrapper','[class*="carousel" i]',
+    '[class*="slider" i]','[class*="slick" i]','form','button','input',
+    'select','textarea','details','[contenteditable]','[role="button"]',
+    '[role="dialog"]','[aria-live]','[tabindex]','.custom-add-to-cart',
+    '.clv-reading-cart','.rate-wrapper','.sticky','[class*="sticky" i]'
+  ].join(',');
+  const changed = new Map();
+  let stopped = false;
+  function reset() {
+    stopped = true;
+    for (const [el, props] of changed) {
+      for (const [name,value,priority] of props) {
+        if (value) el.style.setProperty(name,value,priority);
+        else el.style.removeProperty(name);
+      }
+      delete el.dataset.clvRenderOptimized;
+    }
+    changed.clear();
+  }
   function init() {
-    if (!document.body.classList.contains('type-product')) return;
-    const root = document.querySelector('.basic-description #clv-uni1-popis');
-    if (!root) return;
-    const excluded = 'iframe,video,[data-youtube-src],.swiper-container,.swiper-wrapper,.carousel,form,details,[contenteditable],.sticky';
-    const sections = Array.from(root.querySelectorAll(':scope > section')).filter(el =>
-      !el.matches(excluded) && !el.querySelector(excluded));
-    const selected = sections.filter(el => {
-      const r = el.getBoundingClientRect();
-      return r.top > innerHeight * 2 && r.height > 100 &&
-        Array.from(el.querySelectorAll('img')).every(img => img.complete && img.naturalWidth > 0) &&
-        getComputedStyle(el).position === 'static';
-    }).map(el => {
-      const c = getComputedStyle(el);
-      const h = el.getBoundingClientRect().height -
-        ['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((sum,k)=>sum+(parseFloat(c[k])||0),0);
-      return {el,h:Math.max(0,h),old:el.style.getPropertyValue('contain-intrinsic-size'),priority:el.style.getPropertyPriority('contain-intrinsic-size')};
-    });
+    if (stopped || !document.body.classList.contains('type-product')) return;
+    if (matchMedia('print').matches || location.hash) return;
+    const desc = document.querySelector('.basic-description');
+    if (!desc || !desc.getClientRects().length) return;
+    const candidates = [];
+    for (const el of desc.children) {
+      if (el.matches('div[id^="clv-"]') &&
+          Array.from(el.children).some(c=>c.matches('section,.book-split'))) {
+        candidates.push(...Array.from(el.children).filter(c=>c.matches('section,.book-split')));
+      } else if (el.matches('section,p,ul,ol,figure')) candidates.push(el);
+    }
+    const selected = [];
+    for (const el of candidates) {
+      if (el.matches(excluded) || el.querySelector(excluded)) continue;
+      if (el.contains(document.activeElement)) continue;
+      if (el.style.contentVisibility || el.style.containIntrinsicSize) continue;
+      if (!Array.from(el.querySelectorAll('img')).every(img=>img.complete && img.naturalWidth>0)) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < innerHeight*2 || rect.height < 180 || rect.width < 1) continue;
+      const css = getComputedStyle(el);
+      if (css.position !== 'static' || !['block','flow-root','flex','grid'].includes(css.display) ||
+          css.contentVisibility !== 'visible' || css.contain !== 'none' ||
+          css.transform !== 'none' || css.writingMode !== 'horizontal-tb') continue;
+      // Preserve margins and avoid changing margin collapse or clipping in plain paragraphs.
+      // Only contain blocks that already establish a formatting context or have nonzero
+      // top/bottom padding/borders; other blocks remain untouched.
+      const px = key=>parseFloat(css[key])||0;
+      if (css.display==='block' && css.overflowX==='visible' && css.overflowY==='visible' &&
+          (!(px('paddingTop')+px('borderTopWidth')) || !(px('paddingBottom')+px('borderBottomWidth')))) continue;
+      const h=rect.height-['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((sum,k)=>sum+px(k),0);
+      if (h<=0) continue;
+      selected.push({el,h});
+    }
+    // Batch layout reads before writes; never mutate the product gallery or DOM order.
     for (const {el,h} of selected) {
+      const props=['contain-intrinsic-size','content-visibility'].map(name=>[name,el.style.getPropertyValue(name),el.style.getPropertyPriority(name)]);
+      changed.set(el,props);
       el.style.setProperty('contain-intrinsic-size','auto none auto '+h+'px');
       el.style.setProperty('content-visibility','auto');
       el.dataset.clvRenderOptimized='1';
     }
-    function reset() {
-      for (const {el,old,priority} of selected) {
-        el.style.removeProperty('content-visibility');
-        if(old) el.style.setProperty('contain-intrinsic-size',old,priority);
-        else el.style.removeProperty('contain-intrinsic-size');
-        delete el.dataset.clvRenderOptimized;
-      }
-    }
-    window.addEventListener('resize',reset,{once:true});
-    window.addEventListener('beforeprint',reset,{once:true});
+    if (!changed.size) return;
+    // Restore if containment changes total document layout significantly.
+    const after=desc.getBoundingClientRect().height;
+    if (Math.abs(after-beforeHeight)>2) reset();
   }
-  function schedule() {
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(init);
-    else init();
+  let beforeHeight=0;
+  function run(){
+    if(stopped)return;
+    const desc=document.querySelector('.basic-description');
+    if(!desc)return;
+    beforeHeight=desc.getBoundingClientRect().height;
+    init();
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',schedule,{once:true});
+  function schedule(){
+    if(!document.body.classList.contains('type-product'))return;
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    else run();
+  }
+  // Width changes invalidate measured sizes; mobile address-bar height changes do not.
+  let width=innerWidth;
+  window.addEventListener('resize',()=>{if(innerWidth!==width)reset()},{passive:true});
+  window.addEventListener('beforeprint',reset,{once:true});
+  window.addEventListener('hashchange',reset,{once:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});
   else schedule();
 })();
