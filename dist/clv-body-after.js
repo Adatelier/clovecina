@@ -161,3 +161,65 @@ document.querySelector(".p-main-image.cloud-zoom")?.classList.remove("cloud-zoom
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});
   else schedule();
 })();
+
+(function () {
+  function initUni2IconPagination() {
+    const track = document.querySelector('#clv-uni2-popis > section > .edition-tiles:has(> .edition-tile:first-child img[src*="prinasa-pravdu.webp"])');
+    if (!track) return;
+
+    const cards = Array.from(track.children);
+    const pagination = document.createElement('div');
+    pagination.className = 'clv-uni2-icon-pagination';
+    pagination.setAttribute('role', 'group');
+    pagination.setAttribute('aria-label', 'Posúvanie kariet');
+    track.after(pagination);
+
+    let positions = [];
+    let active = -1;
+    let frame = 0;
+    const dots = cards.map((_, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', `Zobraziť skupinu kariet ${index + 1}`);
+      button.addEventListener('click', () => {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        track.scrollTo({ left: positions[index], behavior: reducedMotion ? 'instant' : 'smooth' });
+      });
+      pagination.append(button);
+      return button;
+    });
+
+    function syncActive() {
+      frame = 0;
+      const nearest = positions.reduce((best, position, index) =>
+        Math.abs(position - track.scrollLeft) < Math.abs(positions[best] - track.scrollLeft) ? index : best, 0);
+      if (nearest === active) return;
+      dots[active]?.removeAttribute('aria-current');
+      dots[nearest].setAttribute('aria-current', 'true');
+      active = nearest;
+    }
+
+    function measure() {
+      const max = track.scrollWidth - track.clientWidth;
+      const start = cards[0].offsetLeft;
+      const stops = cards.map(card => Math.min(max, card.offsetLeft - start));
+      positions = stops.filter((stop, index) => !index || stop - stops[index - 1] > 1);
+      const visible = positions.length > 1;
+      dots.forEach((dot, index) => { dot.hidden = !visible || index >= positions.length; });
+      syncActive();
+    }
+
+    track.addEventListener('scroll', () => {
+      if (!frame) frame = requestAnimationFrame(syncActive);
+    }, { passive: true });
+    window.addEventListener('resize', measure, { passive: true });
+    measure();
+    window.addEventListener('load', measure, { once: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initUni2IconPagination, { once: true });
+  } else {
+    initUni2IconPagination();
+  }
+})();

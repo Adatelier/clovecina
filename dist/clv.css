@@ -581,6 +581,39 @@ html body .siteCookies.js-siteCookies [data-testid="buttonCookiesReject"] {
   width: 4.5rem;
 }
 
+#clv-uni2-popis .clv-uni2-icon-pagination {
+  display: flex;
+  justify-content: center;
+}
+
+#clv-uni2-popis .clv-uni2-icon-pagination button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+#clv-uni2-popis .clv-uni2-icon-pagination button[hidden] {
+  display: none;
+}
+
+#clv-uni2-popis .clv-uni2-icon-pagination button::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: 1px solid #546b63;
+  border-radius: 50%;
+}
+
+#clv-uni2-popis .clv-uni2-icon-pagination button[aria-current]::before {
+  background: #354c44;
+}
+
 body.type-product #clv-product-sticky { display: none !important; }
 body.type-product.id-694 :is(#product-detail-form .add-to-cart-button, .basic-description .custom-add-to-cart button.btn-conversion, .basic-description .clv-reading-cart button.btn-conversion) { border-radius:12px !important; }
 body.type-product :is(#product-detail-form .add-to-cart-button,.basic-description .custom-add-to-cart button.btn-conversion,.basic-description .clv-reading-cart button.btn-conversion) {border-radius:12px!important}

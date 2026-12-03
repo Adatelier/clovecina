@@ -580,3 +580,36 @@ html body .siteCookies.js-siteCookies [data-testid="buttonCookiesReject"] {
 #clv-uni2-popis > section > .edition-tiles:has(> .edition-tile:first-child img[src*="prinasa-pravdu.webp"]) > .edition-tile img {
   width: 4.5rem;
 }
+
+#clv-uni2-popis .clv-uni2-icon-pagination {
+  display: flex;
+  justify-content: center;
+}
+
+#clv-uni2-popis .clv-uni2-icon-pagination button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+#clv-uni2-popis .clv-uni2-icon-pagination button[hidden] {
+  display: none;
+}
+
+#clv-uni2-popis .clv-uni2-icon-pagination button::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: 1px solid #546b63;
+  border-radius: 50%;
+}
+
+#clv-uni2-popis .clv-uni2-icon-pagination button[aria-current]::before {
+  background: #354c44;
+}
