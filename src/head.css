@@ -70,12 +70,14 @@ body.type-product .basic-description .clv-reading-cart:has(+ .custom-add-to-cart
 
 /* Product reviews with existing author and rating information. */
 body.type-product .basic-description :is(#clv-uni1-hodnotenia, section[id$="-hodnotenia"], section:has(> figure > figcaption + blockquote)):has(figure > figcaption [aria-label*="hviezdič"]),
+body.type-product .basic-description #clv-uni2-hodnotenia,
 body.type-product #ratingsList:has([data-testid="gridRating"]) {
   padding: 0 !important;
   background: transparent !important;
 }
 
 body.type-product .basic-description :is(#clv-uni1-hodnotenia, section[id$="-hodnotenia"], section:has(> figure > figcaption + blockquote)) figure:has(> figcaption [aria-label*="hviezdič"]):has(> blockquote),
+body.type-product .basic-description #clv-uni2-hodnotenia > figure:has(> blockquote),
 body.type-product #ratingsList [data-testid="gridRating"].vote-wrap {
   padding: 0 !important;
   border: 0 !important;
@@ -109,6 +111,7 @@ body.type-product .basic-description :is(#clv-uni1-hodnotenia, section[id$="-hod
 }
 
 body.type-product .basic-description :is(#clv-uni1-hodnotenia, section[id$="-hodnotenia"], section:has(> figure > figcaption + blockquote)) figure:has(> figcaption [aria-label*="hviezdič"]) > blockquote,
+body.type-product .basic-description #clv-uni2-hodnotenia > figure > blockquote,
 body.type-product #ratingsList [data-testid="gridRating"] [itemprop="reviewBody"] {
   position: relative;
   overflow: visible;
@@ -120,6 +123,7 @@ body.type-product #ratingsList [data-testid="gridRating"] [itemprop="reviewBody"
 }
 
 body.type-product .basic-description :is(#clv-uni1-hodnotenia, section[id$="-hodnotenia"], section:has(> figure > figcaption + blockquote)) figure:has(> figcaption [aria-label*="hviezdič"]) > blockquote::before,
+body.type-product .basic-description #clv-uni2-hodnotenia > figure > blockquote::before,
 body.type-product #ratingsList [data-testid="gridRating"] [itemprop="reviewBody"]::before {
   content: "";
   position: absolute;
