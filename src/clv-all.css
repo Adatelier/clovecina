@@ -554,3 +554,29 @@ html body .siteCookies.js-siteCookies [data-testid="buttonCookiesReject"] {
   font-weight:400!important;
 }
 
+
+/* Univerzálna 2: the five illustrated reasons in the product description. */
+#clv-uni2-popis > section > .edition-tiles:has(> .edition-tile:first-child img[src*="prinasa-pravdu.webp"]) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(85%, 18rem);
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-block-end: 0.75rem;
+}
+
+#clv-uni2-popis > section > .edition-tiles:has(> .edition-tile:first-child img[src*="prinasa-pravdu.webp"]) > .edition-tile {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: #fcfaf4;
+  scroll-snap-align: start;
+}
+
+#clv-uni2-popis > section > .edition-tiles:has(> .edition-tile:first-child img[src*="prinasa-pravdu.webp"]) > .edition-tile img {
+  width: 4.5rem;
+}
