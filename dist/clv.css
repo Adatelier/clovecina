@@ -556,6 +556,11 @@ html body .siteCookies.js-siteCookies [data-testid="buttonCookiesReject"] {
 
 
 /* Univerzálna 2: the five illustrated reasons in the product description. */
+#clv-uni2-popis > section:has(> .edition-tiles > .edition-tile:first-child img[src*="prinasa-pravdu.webp"]) {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
 #clv-uni2-popis > section > .edition-tiles:has(> .edition-tile:first-child img[src*="prinasa-pravdu.webp"]) {
   display: grid;
   grid-auto-flow: column;
