@@ -527,7 +527,7 @@ body .next-step.next-step--cart > .nvxt-payment-cart-row > button {
 .siteCookies.js-siteCookies [data-testid="buttonCookiesAccept"]{grid-area:accept}
 .siteCookies.js-siteCookies :is(.siteCookies__button,.siteCookies__link.js-cookies-settings){position:static!important;transform:none!important;display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:44px;margin:0!important;padding:5px 3px!important;border-radius:5px;box-shadow:none!important;line-height:1.25!important;white-space:nowrap!important;font-size:clamp(11px,3.45vw,16px)!important}
 .siteCookies.js-siteCookies :is([data-testid="buttonCookiesReject"],.siteCookies__link.js-cookies-settings){background:#fff!important;border:1px solid #000!important;color:#000!important;font-weight:400!important}
-.siteCookies.js-siteCookies [data-testid="buttonCookiesAccept"]{background:#356447!important;border:1px solid #356447!important;color:#fff!important;font-weight:700!important}
+.siteCookies.js-siteCookies [data-testid="buttonCookiesAccept"]{background:#fbdf52!important;border:1px solid #000!important;color:#292f2f!important;font-weight:700!important}
 .siteCookies.js-siteCookies :is(.siteCookies__close,.js-siteCookiesClose){display:none!important}
 html body .siteCookies.js-siteCookies .siteCookies__links {
   align-self:stretch!important;
