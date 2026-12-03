@@ -69,7 +69,7 @@ body.type-product .basic-description .clv-reading-cart:has(+ .custom-add-to-cart
 }
 
 /* Product reviews with existing author and rating information. */
-body.type-product .basic-description :is(#clv-uni1-hodnotenia, section[id$="-hodnotenia"], section:has(> figure > figcaption + blockquote)):has(> figure > figcaption [aria-label*="hviezdič"]),
+body.type-product .basic-description :is(#clv-uni1-hodnotenia, section[id$="-hodnotenia"], section:has(> figure > figcaption + blockquote)):has(figure > figcaption [aria-label*="hviezdič"]),
 body.type-product #ratingsList:has([data-testid="gridRating"]) {
   padding: 0 !important;
   background: transparent !important;
