@@ -1180,7 +1180,7 @@ function repoFilter() {
 function repoCategory() {
   // $(".category-title").insertBefore(".content-wrapper-in");
 
-  $(".category-perex").insertBefore(".category__secondDescription");
+  $(".category-perex").not(":has(.clv-category-guide)").insertBefore(".category__secondDescription");
 }
 
 function initWhyClovecinaSlider() {

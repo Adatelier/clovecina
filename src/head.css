@@ -132,3 +132,24 @@ body.type-product #ratingsList [data-testid="gridRating"] [itemprop="reviewBody"
   border-inline-start: 1px solid #ded7c9;
   background: #fff;
 }
+
+/* Intro paragraphs in the native upper category description. */
+.type-category .category-perex .clv-category-guide {
+  max-width: 90ch;
+}
+
+.type-category .category-perex .clv-category-guide p {
+  margin: 0 !important;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.type-category .category-perex .clv-category-guide p + p {
+  margin-top: 8px !important;
+}
+
+.type-category .category-perex .clv-category-guide a {
+  color: #36534a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
