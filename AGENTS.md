@@ -4,6 +4,8 @@ Tieto pokyny platia pre slovenský e-shop [clovecinahra.sk](https://www.clovecin
 
 ## Čo môžeš urobiť samostatne
 
+- Úpravy slovenského e-shopu štandardne pripravuj cez GitHub, aj keď používateľ GitHub pri konkrétnej úlohe nespomenie. Pri obsahu spravovanom v Shoptete ulož pripravený fragment na samostatnú vetvu a do Shoptetu ho vlož a ulož až na výslovný pokyn k nasadeniu.
+
 - Pri autorizovanej úprave preskúmaj živý web a repozitár, over východiskové revízie, vytvor samostatnú vetvu, uprav zdroje, zostav výstupy, otestuj ich a priprav výstižný commit. Pri práci cez GitHub použi samostatnú vetvu pre danú úlohu, prípadne vetvu výslovne určenú používateľom. Ak máš oprávnenie na zápis a zadanie zahŕňa publikovanie zmeny na GitHub, odošli commit na túto vetvu. Pri GitHub úlohe nežiadaj používateľa o ručný prepis zdrojového kódu.
 - Súhlas s konkrétnou zmenou, vetvou alebo nasadením platí pre danú úlohu.
 - Marketingové, analytické ani konverzné merania vrátane pixelov, toku meracích dát a ich prepojenia so súhlasmi meň iba s výslovným súhlasom používateľa. Pri vizuálnej úprave cookie lišty zachovaj natívne spracovanie, uloženie a rozpoznanie súhlasov.
