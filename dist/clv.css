@@ -802,3 +802,8 @@ body.type-product #ratingsList [data-testid="gridRating"] [itemprop="reviewBody"
   border-inline-start: 1px solid #ded7c9;
   background: #fff;
 }
+
+/* Keep the sharing-cart copy action readable on the yellow button. */
+body.sharing-basket-addon .sharing-basket-modal__btn.btn.btn-primary {
+  color: #242824 !important;
+}
