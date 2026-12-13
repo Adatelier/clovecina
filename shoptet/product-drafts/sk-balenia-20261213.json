@@ -1,0 +1,306 @@
+{
+  "format": "Shoptet: krátky popis, podrobný popis a natívna produktová galéria",
+  "notes": [
+    "Všetky položky majú byť skryté. Cenu, sklad, kódy a hlavnú produktovú fotku určiť samostatne.",
+    "Rodinná je názov použitý v zadaní pre edíciu Rodičia a deti.",
+    "WebP sú určené pre FileZillu do /upload/adatelier/gallery/clv-balenia-otazky-20261213."
+  ],
+  "bundles": [
+    {
+      "key": "stvorbalenie",
+      "title": "Štvorbalenie Uni 1, Uni 2, Rodičia a deti a Tínedžer",
+      "short": "<ul><li>Človečina Univerzálna 1</li><li>Človečina Univerzálna 2</li><li>Človečina Rodičia a deti</li><li>Človečina Tínedžer</li></ul>",
+      "body": "<section class=\"clv-bundle-edition\">\n<h2>Človečina Univerzálna 1</h2>\n<p>Vneste do svojich vzťahov <strong>viac záujmu, blízkosti a zábavy</strong>.</p>\n<p>Potiahnite si kartičku s nevšednou otázkou a zistite, že <strong>jeden o druhom ešte zďaleka neviete všetko</strong>.</p>\n<ul class=\"book-facts\">\n<li><span><strong>200 kartičiek</strong> s otázkami a aktivitami</span></li>\n<li><span>Dve úrovne <strong>Komfort a Rozvoj</strong></span></li>\n<li><span>Pre priateľov, páry, rodiny aj kolegov</span></li>\n</ul>\n<p class=\"custom-add-to-cart\" style=\"margin: 24px 0; text-align: center;\"><button type=\"button\" class=\"btn btn-conversion\">Pridať do košíka</button></p>\n</section>\n<section class=\"clv-bundle-edition\">\n<h2>Človečina Univerzálna 2</h2>\n<p>Potiahnite si kartičku, straťte sa v rozhovoroch a <strong>spoznajte sa nanovo</strong>.</p>\n<p><strong>Odvážnejšie pokračovanie</strong> pre chvíle s priateľmi, rodinou, partnerom aj pre vás samých.</p>\n<ul class=\"book-facts\">\n<li><span><strong>220 otázok</strong></span></li>\n<li><span><strong>Pohoda, Odvaha a Hodina pravdy</strong></span></li>\n</ul>\n<p class=\"custom-add-to-cart\" style=\"margin: 24px 0; text-align: center;\"><button type=\"button\" class=\"btn btn-conversion\">Pridať do košíka</button></p>\n</section>\n<section class=\"clv-bundle-edition\">\n<h2>Človečina Rodičia a deti</h2>\n<p>Povzbudí deti <strong>prirodzene a bez vyzvedania hovoriť</strong> o svojom prežívaní a videní sveta. A tiež ony nahliadnu do toho vášho.</p>\n<p>Vnesie do rodinných chvíľ <strong>hravosť, blízkosť a záujem</strong>.</p>\n<ul class=\"book-facts\">\n<li><span><strong>165 kartičiek</strong> v troch kategóriách</span></li>\n<li><span>Pre rodiny s deťmi <strong>od 4 do 10 rokov</strong></span></li>\n</ul>\n<p class=\"custom-add-to-cart\" style=\"margin: 24px 0; text-align: center;\"><button type=\"button\" class=\"btn btn-conversion\">Pridať do košíka</button></p>\n</section>\n<section class=\"clv-bundle-edition\">\n<h2>Človečina Tínedžer</h2>\n<p><strong>Objavte svojich tínedžerov.</strong> 190 otázok pre rozhovory, ktoré ich zaujmú, vtiahnu a kde <strong>nehrozí jednoslovná odpoveď</strong>.</p>\n<ul class=\"book-facts\">\n<li><span><strong>190 otázok</strong> v piatich kategóriách</span></li>\n<li><span>Odporúčaný vek <strong>od 13 rokov</strong></span></li>\n</ul>\n<p class=\"custom-add-to-cart\" style=\"margin: 24px 0; text-align: center;\"><button type=\"button\" class=\"btn btn-conversion\">Pridať do košíka</button></p>\n</section>",
+      "gallery": [
+        {
+          "name": "clv-bal-uni1-01.webp",
+          "alt": "Komfort – vďačnosť",
+          "size": 13964,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/46-3_uni3.jpg?ff=1&x=1024&y=768&q=100&ts=68bb352e&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-uni1-02.webp",
+          "alt": "Komfort – podpora",
+          "size": 19832,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/46-4_uni4.jpg?ff=1&x=1024&y=768&q=100&ts=68bb352e&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-uni1-03.webp",
+          "alt": "Rozvoj – životná výzva",
+          "size": 19470,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/46-8_uni8.jpg?ff=1&x=1024&y=768&q=100&ts=68bb352e&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-uni1-04.webp",
+          "alt": "Rozvoj – partnerský vzťah",
+          "size": 15320,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/46-9_uni9.jpg?ff=1&x=1024&y=768&q=100&ts=68bb352e&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-uni2-01.webp",
+          "alt": "Človečina Univerzálna 2 – otázka o typickej črte rodiny",
+          "size": 32396,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/275-38_clovecina-univerzalna-2---otazka-o-typickej-crte-rodiny.webp?ff=1&x=1024&y=768&q=100&ts=6b098a35&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-uni2-02.webp",
+          "alt": "Človečina Univerzálna 2 – Odvaha – otázka o najťažšom rozhodnutí",
+          "size": 35394,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/275-45_clovecina-univerzalna-2---odvaha---otazka-o-najtazsom-rozhodnuti.webp?ff=1&x=1024&y=768&q=100&ts=6b098b25&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-uni2-03.webp",
+          "alt": "Človečina Univerzálna 2 – Odvaha – ako ma vnímaš ako človeka",
+          "size": 30488,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/275-42_clovecina-univerzalna-2---odvaha---ako-ma-vnimas-ako-cloveka.webp?ff=1&x=1024&y=768&q=100&ts=6b098b25&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-uni2-04.webp",
+          "alt": "Človečina Univerzálna 2 – čím je vďaka mne tvoj život bohatší",
+          "size": 20414,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/275-26_clovecina-univerzalna-2---cim-je-vdaka-mne-tvoj-zivot-bohatsi.webp?ff=1&x=1024&y=768&q=100&ts=6b098a34&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-rodicia-01.webp",
+          "alt": "Človečina Rodičia a deti – Deň podľa teba",
+          "size": 39038,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-4_clovecina-rodicia-a-deti---den-podla-teba.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8415&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-rodicia-02.webp",
+          "alt": "Človečina Rodičia a deti – Čo ti vadí",
+          "size": 38432,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-6_clovecina-rodicia-a-deti---co-ti-vadi.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8415&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-rodicia-03.webp",
+          "alt": "Človečina Rodičia a deti – Kamarátstva",
+          "size": 26258,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-7_clovecina-rodicia-a-deti---kamaratstva.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8415&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-rodicia-04.webp",
+          "alt": "Človečina Rodičia a deti – Vzťah s deťmi",
+          "size": 57896,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-12_clovecina-rodicia-a-deti---vztah-s-detmi.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8416&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-tinedzer-01.webp",
+          "alt": "Ukážková kartička z kategórie Rodičia",
+          "size": 38164,
+          "source": "https://clovecina-tinedzer-nahlad.muddypenguin2.chatgpt.site/assets/tinedzer/card-1.png"
+        },
+        {
+          "name": "clv-bal-tinedzer-02.webp",
+          "alt": "Ukážková kartička z kategórie Kamoši",
+          "size": 44396,
+          "source": "https://clovecina-tinedzer-nahlad.muddypenguin2.chatgpt.site/assets/tinedzer/card-2.png"
+        },
+        {
+          "name": "clv-bal-tinedzer-03.webp",
+          "alt": "Ukážková kartička z kategórie Život",
+          "size": 48088,
+          "source": "https://clovecina-tinedzer-nahlad.muddypenguin2.chatgpt.site/assets/tinedzer/card-3.png"
+        },
+        {
+          "name": "clv-bal-tinedzer-04.webp",
+          "alt": "Ukážková kartička z kategórie Láska a vzťahy",
+          "size": 53816,
+          "source": "https://clovecina-tinedzer-nahlad.muddypenguin2.chatgpt.site/assets/tinedzer/card-4.png"
+        }
+      ]
+    },
+    {
+      "key": "dvojbalenie-tinedzer-rodicia",
+      "title": "Dvojbalenie Tínedžer a Rodičia a deti",
+      "short": "<ul><li>Človečina Tínedžer</li><li>Človečina Rodičia a deti</li></ul>",
+      "body": "<section class=\"clv-bundle-edition\">\n<h2>Človečina Tínedžer</h2>\n<p><strong>Objavte svojich tínedžerov.</strong> 190 otázok pre rozhovory, ktoré ich zaujmú, vtiahnu a kde <strong>nehrozí jednoslovná odpoveď</strong>.</p>\n<ul class=\"book-facts\">\n<li><span><strong>190 otázok</strong> v piatich kategóriách</span></li>\n<li><span>Odporúčaný vek <strong>od 13 rokov</strong></span></li>\n</ul>\n<p class=\"custom-add-to-cart\" style=\"margin: 24px 0; text-align: center;\"><button type=\"button\" class=\"btn btn-conversion\">Pridať do košíka</button></p>\n</section>\n<section class=\"clv-bundle-edition\">\n<h2>Človečina Rodičia a deti</h2>\n<p>Povzbudí deti <strong>prirodzene a bez vyzvedania hovoriť</strong> o svojom prežívaní a videní sveta. A tiež ony nahliadnu do toho vášho.</p>\n<p>Vnesie do rodinných chvíľ <strong>hravosť, blízkosť a záujem</strong>.</p>\n<ul class=\"book-facts\">\n<li><span><strong>165 kartičiek</strong> v troch kategóriách</span></li>\n<li><span>Pre rodiny s deťmi <strong>od 4 do 10 rokov</strong></span></li>\n</ul>\n<p class=\"custom-add-to-cart\" style=\"margin: 24px 0; text-align: center;\"><button type=\"button\" class=\"btn btn-conversion\">Pridať do košíka</button></p>\n</section>",
+      "gallery": [
+        {
+          "name": "clv-bal-tinedzer-01.webp",
+          "alt": "Ukážková kartička z kategórie Rodičia",
+          "size": 38164,
+          "source": "https://clovecina-tinedzer-nahlad.muddypenguin2.chatgpt.site/assets/tinedzer/card-1.png"
+        },
+        {
+          "name": "clv-bal-tinedzer-02.webp",
+          "alt": "Ukážková kartička z kategórie Kamoši",
+          "size": 44396,
+          "source": "https://clovecina-tinedzer-nahlad.muddypenguin2.chatgpt.site/assets/tinedzer/card-2.png"
+        },
+        {
+          "name": "clv-bal-tinedzer-03.webp",
+          "alt": "Ukážková kartička z kategórie Život",
+          "size": 48088,
+          "source": "https://clovecina-tinedzer-nahlad.muddypenguin2.chatgpt.site/assets/tinedzer/card-3.png"
+        },
+        {
+          "name": "clv-bal-tinedzer-04.webp",
+          "alt": "Ukážková kartička z kategórie Láska a vzťahy",
+          "size": 53816,
+          "source": "https://clovecina-tinedzer-nahlad.muddypenguin2.chatgpt.site/assets/tinedzer/card-4.png"
+        },
+        {
+          "name": "clv-bal-rodicia-01.webp",
+          "alt": "Človečina Rodičia a deti – Deň podľa teba",
+          "size": 39038,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-4_clovecina-rodicia-a-deti---den-podla-teba.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8415&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-rodicia-02.webp",
+          "alt": "Človečina Rodičia a deti – Čo ti vadí",
+          "size": 38432,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-6_clovecina-rodicia-a-deti---co-ti-vadi.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8415&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-rodicia-03.webp",
+          "alt": "Človečina Rodičia a deti – Kamarátstva",
+          "size": 26258,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-7_clovecina-rodicia-a-deti---kamaratstva.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8415&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-rodicia-04.webp",
+          "alt": "Človečina Rodičia a deti – Vzťah s deťmi",
+          "size": 57896,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-12_clovecina-rodicia-a-deti---vztah-s-detmi.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8416&sg=15683bd6"
+        }
+      ]
+    },
+    {
+      "key": "trojbalenie-uni1-rodicia-tinedzer",
+      "title": "Trojbalenie Uni 1, Rodičia a deti a Tínedžer",
+      "short": "<ul><li>Človečina Univerzálna 1</li><li>Človečina Rodičia a deti</li><li>Človečina Tínedžer</li></ul>",
+      "body": "<section class=\"clv-bundle-edition\">\n<h2>Človečina Univerzálna 1</h2>\n<p>Vneste do svojich vzťahov <strong>viac záujmu, blízkosti a zábavy</strong>.</p>\n<p>Potiahnite si kartičku s nevšednou otázkou a zistite, že <strong>jeden o druhom ešte zďaleka neviete všetko</strong>.</p>\n<ul class=\"book-facts\">\n<li><span><strong>200 kartičiek</strong> s otázkami a aktivitami</span></li>\n<li><span>Dve úrovne <strong>Komfort a Rozvoj</strong></span></li>\n<li><span>Pre priateľov, páry, rodiny aj kolegov</span></li>\n</ul>\n<p class=\"custom-add-to-cart\" style=\"margin: 24px 0; text-align: center;\"><button type=\"button\" class=\"btn btn-conversion\">Pridať do košíka</button></p>\n</section>\n<section class=\"clv-bundle-edition\">\n<h2>Človečina Rodičia a deti</h2>\n<p>Povzbudí deti <strong>prirodzene a bez vyzvedania hovoriť</strong> o svojom prežívaní a videní sveta. A tiež ony nahliadnu do toho vášho.</p>\n<p>Vnesie do rodinných chvíľ <strong>hravosť, blízkosť a záujem</strong>.</p>\n<ul class=\"book-facts\">\n<li><span><strong>165 kartičiek</strong> v troch kategóriách</span></li>\n<li><span>Pre rodiny s deťmi <strong>od 4 do 10 rokov</strong></span></li>\n</ul>\n<p class=\"custom-add-to-cart\" style=\"margin: 24px 0; text-align: center;\"><button type=\"button\" class=\"btn btn-conversion\">Pridať do košíka</button></p>\n</section>\n<section class=\"clv-bundle-edition\">\n<h2>Človečina Tínedžer</h2>\n<p><strong>Objavte svojich tínedžerov.</strong> 190 otázok pre rozhovory, ktoré ich zaujmú, vtiahnu a kde <strong>nehrozí jednoslovná odpoveď</strong>.</p>\n<ul class=\"book-facts\">\n<li><span><strong>190 otázok</strong> v piatich kategóriách</span></li>\n<li><span>Odporúčaný vek <strong>od 13 rokov</strong></span></li>\n</ul>\n<p class=\"custom-add-to-cart\" style=\"margin: 24px 0; text-align: center;\"><button type=\"button\" class=\"btn btn-conversion\">Pridať do košíka</button></p>\n</section>",
+      "gallery": [
+        {
+          "name": "clv-bal-uni1-01.webp",
+          "alt": "Komfort – vďačnosť",
+          "size": 13964,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/46-3_uni3.jpg?ff=1&x=1024&y=768&q=100&ts=68bb352e&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-uni1-02.webp",
+          "alt": "Komfort – podpora",
+          "size": 19832,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/46-4_uni4.jpg?ff=1&x=1024&y=768&q=100&ts=68bb352e&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-uni1-03.webp",
+          "alt": "Rozvoj – životná výzva",
+          "size": 19470,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/46-8_uni8.jpg?ff=1&x=1024&y=768&q=100&ts=68bb352e&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-uni1-04.webp",
+          "alt": "Rozvoj – partnerský vzťah",
+          "size": 15320,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/46-9_uni9.jpg?ff=1&x=1024&y=768&q=100&ts=68bb352e&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-rodicia-01.webp",
+          "alt": "Človečina Rodičia a deti – Deň podľa teba",
+          "size": 39038,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-4_clovecina-rodicia-a-deti---den-podla-teba.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8415&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-rodicia-02.webp",
+          "alt": "Človečina Rodičia a deti – Čo ti vadí",
+          "size": 38432,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-6_clovecina-rodicia-a-deti---co-ti-vadi.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8415&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-rodicia-03.webp",
+          "alt": "Človečina Rodičia a deti – Kamarátstva",
+          "size": 26258,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-7_clovecina-rodicia-a-deti---kamaratstva.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8415&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-rodicia-04.webp",
+          "alt": "Človečina Rodičia a deti – Vzťah s deťmi",
+          "size": 57896,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-12_clovecina-rodicia-a-deti---vztah-s-detmi.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8416&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-tinedzer-01.webp",
+          "alt": "Ukážková kartička z kategórie Rodičia",
+          "size": 38164,
+          "source": "https://clovecina-tinedzer-nahlad.muddypenguin2.chatgpt.site/assets/tinedzer/card-1.png"
+        },
+        {
+          "name": "clv-bal-tinedzer-02.webp",
+          "alt": "Ukážková kartička z kategórie Kamoši",
+          "size": 44396,
+          "source": "https://clovecina-tinedzer-nahlad.muddypenguin2.chatgpt.site/assets/tinedzer/card-2.png"
+        },
+        {
+          "name": "clv-bal-tinedzer-03.webp",
+          "alt": "Ukážková kartička z kategórie Život",
+          "size": 48088,
+          "source": "https://clovecina-tinedzer-nahlad.muddypenguin2.chatgpt.site/assets/tinedzer/card-3.png"
+        },
+        {
+          "name": "clv-bal-tinedzer-04.webp",
+          "alt": "Ukážková kartička z kategórie Láska a vzťahy",
+          "size": 53816,
+          "source": "https://clovecina-tinedzer-nahlad.muddypenguin2.chatgpt.site/assets/tinedzer/card-4.png"
+        }
+      ]
+    },
+    {
+      "key": "dvojbalenie-uni1-rodicia",
+      "title": "Dvojbalenie Uni 1 a Rodičia a deti",
+      "short": "<ul><li>Človečina Univerzálna 1</li><li>Človečina Rodičia a deti</li></ul>",
+      "body": "<section class=\"clv-bundle-edition\">\n<h2>Človečina Univerzálna 1</h2>\n<p>Vneste do svojich vzťahov <strong>viac záujmu, blízkosti a zábavy</strong>.</p>\n<p>Potiahnite si kartičku s nevšednou otázkou a zistite, že <strong>jeden o druhom ešte zďaleka neviete všetko</strong>.</p>\n<ul class=\"book-facts\">\n<li><span><strong>200 kartičiek</strong> s otázkami a aktivitami</span></li>\n<li><span>Dve úrovne <strong>Komfort a Rozvoj</strong></span></li>\n<li><span>Pre priateľov, páry, rodiny aj kolegov</span></li>\n</ul>\n<p class=\"custom-add-to-cart\" style=\"margin: 24px 0; text-align: center;\"><button type=\"button\" class=\"btn btn-conversion\">Pridať do košíka</button></p>\n</section>\n<section class=\"clv-bundle-edition\">\n<h2>Človečina Rodičia a deti</h2>\n<p>Povzbudí deti <strong>prirodzene a bez vyzvedania hovoriť</strong> o svojom prežívaní a videní sveta. A tiež ony nahliadnu do toho vášho.</p>\n<p>Vnesie do rodinných chvíľ <strong>hravosť, blízkosť a záujem</strong>.</p>\n<ul class=\"book-facts\">\n<li><span><strong>165 kartičiek</strong> v troch kategóriách</span></li>\n<li><span>Pre rodiny s deťmi <strong>od 4 do 10 rokov</strong></span></li>\n</ul>\n<p class=\"custom-add-to-cart\" style=\"margin: 24px 0; text-align: center;\"><button type=\"button\" class=\"btn btn-conversion\">Pridať do košíka</button></p>\n</section>",
+      "gallery": [
+        {
+          "name": "clv-bal-uni1-01.webp",
+          "alt": "Komfort – vďačnosť",
+          "size": 13964,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/46-3_uni3.jpg?ff=1&x=1024&y=768&q=100&ts=68bb352e&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-uni1-02.webp",
+          "alt": "Komfort – podpora",
+          "size": 19832,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/46-4_uni4.jpg?ff=1&x=1024&y=768&q=100&ts=68bb352e&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-uni1-03.webp",
+          "alt": "Rozvoj – životná výzva",
+          "size": 19470,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/46-8_uni8.jpg?ff=1&x=1024&y=768&q=100&ts=68bb352e&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-uni1-04.webp",
+          "alt": "Rozvoj – partnerský vzťah",
+          "size": 15320,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/46-9_uni9.jpg?ff=1&x=1024&y=768&q=100&ts=68bb352e&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-rodicia-01.webp",
+          "alt": "Človečina Rodičia a deti – Deň podľa teba",
+          "size": 39038,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-4_clovecina-rodicia-a-deti---den-podla-teba.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8415&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-rodicia-02.webp",
+          "alt": "Človečina Rodičia a deti – Čo ti vadí",
+          "size": 38432,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-6_clovecina-rodicia-a-deti---co-ti-vadi.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8415&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-rodicia-03.webp",
+          "alt": "Človečina Rodičia a deti – Kamarátstva",
+          "size": 26258,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-7_clovecina-rodicia-a-deti---kamaratstva.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8415&sg=15683bd6"
+        },
+        {
+          "name": "clv-bal-rodicia-04.webp",
+          "alt": "Človečina Rodičia a deti – Vzťah s deťmi",
+          "size": 57896,
+          "source": "https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/shop/big/108-12_clovecina-rodicia-a-deti---vztah-s-detmi.webp?ff=1&x=1024&y=768&q=100&ts=6b0a8416&sg=15683bd6"
+        }
+      ]
+    }
+  ]
+}
