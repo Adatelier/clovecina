@@ -1,0 +1,163 @@
+/* Človečina – shipping on Slovak product pages */
+(() => {
+  'use strict';
+  const clock = new Intl.DateTimeFormat('sk-SK', {
+    timeZone:'Europe/Bratislava', year:'numeric', month:'numeric', day:'numeric',
+    hour:'2-digit', minute:'2-digit', hourCycle:'h23'
+  });
+  const calendar = new Intl.DateTimeFormat('sk-SK', {
+    timeZone:'UTC', weekday:'long', day:'numeric', month:'numeric'
+  });
+
+  function arrival(now) {
+    const p = Object.fromEntries(clock.formatToParts(now).map(x => [x.type, Number(x.value)]));
+    const date = new Date(Date.UTC(p.year, p.month-1, p.day));
+    const weekday = () => date.getUTCDay() % 6 !== 0;
+    let left = weekday() && p.hour < 13 ? 1 : 2;
+    let days = 0;
+    while (left) {
+      date.setUTCDate(date.getUTCDate()+1);
+      days++;
+      if (weekday()) left--;
+    }
+    const prefix = days === 1 ? 'Zajtra · ' : days === 2 ? 'Pozajtra · ' : '';
+    return prefix + calendar.format(date);
+  }
+
+  function init() {
+    if (!document.body.matches('.type-product') || !/^sk/i.test(document.documentElement.lang)
+        || document.getElementById('clv-shipping-style')) return;
+    const root = document.querySelector('.p-detail-inner');
+    if (!root) return;
+    const style = document.createElement('style');
+    style.id = 'clv-shipping-style';
+    style.textContent = `
+      .p-detail-inner table.clv-shipping-active .shipping-options-row,
+      .p-detail-inner table.clv-shipping-active .delivery-time-row{display:none!important}
+      .p-detail-inner .clv-shipping{flex:1 0 100%;width:100%;min-width:0;margin:16px 0 0;color:#24211f;font-size:15px;line-height:1.35}
+      .clv-shipping-title{font:normal 19px/1.3 GTSuperText-Medium,Georgia,serif;margin-bottom:8px}
+      .clv-shipping-item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #e6e1dc}
+      .clv-shipping-item img{width:38px;height:30px;object-fit:contain}
+      .clv-shipping-icon{display:grid;place-items:center;color:#79533f}
+      .clv-shipping-name{overflow-wrap:anywhere;font-weight:600}
+      .clv-shipping-note{font-size:13px;color:#625b56}
+      .clv-shipping-date{color:#41702a;font-size:14px;margin-top:3px}
+      .clv-shipping-date a{color:inherit;text-decoration:underline;white-space:nowrap}
+      .clv-shipping-price{white-space:nowrap;font-weight:600;font-size:14px}
+      @media(max-width:420px){.clv-shipping-item{grid-template-columns:30px minmax(0,1fr) auto;gap:8px}.clv-shipping-item img{width:30px}}
+    `;
+    document.head.append(style);
+    function el(tag, name, value) {
+      const node = document.createElement(tag);
+      node.className = 'clv-shipping-'+name;
+      if (value) node.textContent = value;
+      return node;
+    }
+    const box = el('section','box');
+    box.className = 'clv-shipping';
+    box.setAttribute('aria-label','Možnosti doručenia');
+    function updateTime() {
+      const value = arrival(new Date());
+      box.querySelectorAll('[data-arrival]').forEach(n => {
+        if (n.textContent !== value) n.textContent = value;
+      });
+    }
+    function render(html) {
+      const doc = new DOMParser().parseFromString(html,'text/html');
+      const rows = [...doc.querySelectorAll('.shipping-options-popup .shipping-row')];
+      if (!rows.length) throw Error('Empty shipping options');
+      const items = rows.map(row => {
+        const name = row.querySelector('.shipping-billing-name')?.textContent.trim();
+        const price = row.querySelector('.payment-shipping-price')?.textContent.trim();
+        if (!name || !price) throw Error('Missing shipping data');
+        const pickup = /osobn[ýy]\s+(odber|vyzdvihnutie)/i.test(name);
+        const item = el('div','item');
+        const icon = el('div','icon');
+        icon.setAttribute('aria-hidden','true');
+        const src = row.querySelector('.payment-logo img')?.getAttribute('src');
+        if (src && new URL(src,location.href).protocol === 'https:') {
+          const image = new Image();
+          image.alt = '';
+          image.src = new URL(src,location.href).href;
+          icon.append(image);
+        } else if (pickup) {
+          icon.innerHTML = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+        }
+        const info = el('div','info');
+        const threshold = name.match(/\s*\((od\s+[^()]+zadarmo)\)$/i);
+        info.append(el('div','name',threshold ? name.slice(0,threshold.index) : name));
+        if (threshold) info.append(el('div','note',threshold[1].toLowerCase().replace(/(\d)€/,'$1 €')));
+        const date = el('div','date');
+        if (pickup) {
+          date.textContent = 'Kedykoľvek po dohode';
+          const tip = row.querySelector('.question-tooltip');
+          const phone = (tip?.getAttribute('data-original-title') || tip?.title || '').match(/\+421(?:\s*\d){9}/);
+          if (phone) {
+            const link = el('a','phone',phone[0]);
+            link.href = 'tel:'+phone[0].replace(/\s/g,'');
+            date.append(' · ',link);
+          }
+        } else date.dataset.arrival = '';
+        info.append(date);
+        item.append(icon,info,el('div','price',price));
+        return item;
+      });
+      box.replaceChildren(el('div','title','Možnosti doručenia'),...items);
+      updateTime();
+    }
+
+    let active, url, controller, timer;
+    function reset() {
+      controller?.abort();
+      active?.classList.remove('clv-shipping-active');
+      box.remove();
+    }
+    async function refresh(force = false) {
+      const link = root.querySelector('table.detail-parameters a.shipping-options[href]');
+      const table = link?.closest('table');
+      const href = link?.href;
+      const stock = table?.querySelector('.availability-label')?.textContent.trim();
+      const unavailable = stock && /vypredan|nedostupn|predobjednáv|na objednáv|nie je skladom|neskladom/i.test(stock);
+      if (unavailable) {
+        if (active) reset();
+        active = url = undefined;
+        return;
+      }
+      if (!force && table === active && href === url) return;
+      reset();
+      active = table;
+      url = href;
+      if (!table || link.origin !== location.origin || !link.getAttribute('href') || href.includes('#')) return;
+      const request = controller = new AbortController();
+      const timeout = setTimeout(() => request.abort(),8000);
+      try {
+        const response = await fetch(href,{
+          credentials:'same-origin', cache:'no-store', signal:request.signal,
+          headers:{'X-Requested-With':'XMLHttpRequest'}
+        });
+        if (!response.ok) return;
+        const html = await response.text();
+        if (request.signal.aborted || !root.contains(link) || link.href !== href) return;
+        render(html);
+        table.after(box);
+        table.classList.add('clv-shipping-active');
+      } catch {
+        if (controller === request) reset();
+      } finally { clearTimeout(timeout); }
+    }
+    function reload() {
+      clearTimeout(timer);
+      timer = setTimeout(() => refresh(true),250);
+    }
+    new MutationObserver(() => refresh()).observe(root,{
+      subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['href']
+    });
+    ['ShoptetCartUpdated','ShoptetCartAddCartItem','ShoptetCartDeleteCartItem','ShoptetVariantAvailable','ShoptetVariantUnavailable'].forEach(event => document.addEventListener(event,reload));
+    window.addEventListener('pageshow',e => { if (e.persisted) reload(); });
+    document.addEventListener('visibilitychange',() => { if (!document.hidden) updateTime(); });
+    setInterval(updateTime,10000);
+    refresh();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
