@@ -34,17 +34,60 @@
     style.textContent = `
       .p-detail-inner table.clv-shipping-active .shipping-options-row,
       .p-detail-inner table.clv-shipping-active .delivery-time-row{display:none!important}
-      .p-detail-inner .clv-shipping{width:100%;min-width:0;margin:16px 0 0;color:#24211f;font-size:15px;line-height:1.35}
-      .clv-shipping-title{font:normal 19px/1.3 GTSuperText-Medium,Georgia,serif;margin-bottom:8px}
-      .clv-shipping-item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #e6e1dc}
-      .clv-shipping-item img{width:38px;height:30px;object-fit:contain}
+      /* Keep the native telephone link and the shipping panel as siblings. */
+      .p-detail-inner .clv-product-contact:has(+ .clv-shipping),
+      .p-detail-inner .clv-shipping{
+        box-sizing:border-box;width:100%;min-width:0;margin:18px 0 0;
+        border:1px solid #e6dece;border-radius:14px;background:#fffefa;
+        color:#282219;line-height:1.35;text-align:left
+      }
+      .p-detail-inner a.clv-product-contact:has(+ .clv-shipping){
+        display:flex;align-items:center;gap:14px;padding:14px 20px;
+        border-radius:14px 14px 0 0;background:#faf3e2;text-decoration:none;
+        font:normal 19px/1.3 GTSuperText-Medium,Georgia,serif
+      }
+      .p-detail-inner .clv-product-contact:has(+ .clv-shipping) img{
+        width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff
+      }
+      .p-detail-inner .clv-product-contact:has(+ .clv-shipping) span{
+        display:flex;flex:1;align-items:center;justify-content:space-between;
+        flex-wrap:wrap;gap:5px 12px;min-width:0
+      }
+      .p-detail-inner .clv-product-contact:has(+ .clv-shipping) b{
+        display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+        border:1px solid #ded2ba;background:#fffefa;border-radius:24px;
+        padding:8px 14px;font:normal 16px/1.25 GTSuperText-Medium,Georgia,serif;
+        text-decoration:none;color:#282219
+      }
+      .p-detail-inner .clv-product-contact:has(+ .clv-shipping):hover b{background:#ffedab;border-color:#e5cc74}
+      .p-detail-inner .clv-product-contact:has(+ .clv-shipping):focus-visible{outline:2px solid #855033;outline-offset:2px}
+      .p-detail-inner .clv-shipping{padding:16px 20px 4px;font-size:15px}
+      .p-detail-inner .clv-product-contact:has(+ .clv-shipping) + .clv-shipping{
+        margin-top:0;border-top:0;border-radius:0 0 14px 14px
+      }
+      .clv-shipping-title{font:normal 19px/1.3 GTSuperText-Medium,Georgia,serif;margin-bottom:10px}
+      .clv-shipping-item{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #ebe5da}
+      .clv-shipping-item img{width:40px;height:32px;object-fit:contain}
       .clv-shipping-icon{display:grid;place-items:center;color:#79533f}
-      .clv-shipping-name{overflow-wrap:anywhere;font-weight:600}
+      .clv-shipping-name,.clv-shipping-price{font-family:GTSuperText-Medium,Georgia,serif;overflow-wrap:anywhere}
       .clv-shipping-note{font-size:13px;color:#625b56}
       .clv-shipping-date{color:#41702a;font-size:14px;margin-top:3px}
       .clv-shipping-date a{color:inherit;text-decoration:underline;white-space:nowrap}
-      .clv-shipping-price{white-space:nowrap;font-weight:600;font-size:14px}
-      @media(max-width:420px){.clv-shipping-item{grid-template-columns:30px minmax(0,1fr) auto;gap:8px}.clv-shipping-item img{width:30px}}
+      .clv-shipping-price{white-space:nowrap;font-size:15px}
+      @media(max-width:540px){
+        .p-detail-inner a.clv-product-contact:has(+ .clv-shipping){padding:12px 14px;gap:12px;font-size:18px}
+        .p-detail-inner .clv-product-contact:has(+ .clv-shipping) span{flex-direction:column;align-items:flex-start;gap:3px}
+        .p-detail-inner .clv-product-contact:has(+ .clv-shipping) b{font-size:15px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:3px}
+        .p-detail-inner .clv-shipping{padding:14px 14px 2px}
+        .clv-shipping-title{font-size:18px}
+        .clv-shipping-item{grid-template-columns:34px minmax(0,1fr) auto;gap:3px 9px;align-items:start}
+        .clv-shipping-icon{grid-row:1/4;align-self:center}
+        .clv-shipping-item img{width:34px}
+        .clv-shipping-info{display:contents}
+        .clv-shipping-name{grid-column:2;grid-row:1}
+        .clv-shipping-note,.clv-shipping-date{grid-column:2/-1;margin:0}
+        .clv-shipping-price{grid-row:1;grid-column:3;font-size:14px}
+      }
     `;
     document.head.append(style);
     function el(tag, name, value) {
