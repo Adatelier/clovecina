@@ -32,6 +32,7 @@
     const style = document.createElement('style');
     style.id = 'clv-shipping-style';
     style.textContent = `
+      .type-product .p-detail-inner .p-to-cart-block .add-to-cart__buttons-wrapper > button.btn.express-checkout-button{border-radius:12px!important}
       .p-detail-inner table.clv-shipping-active .shipping-options-row,
       .p-detail-inner table.clv-shipping-active .delivery-time-row{display:none!important}
       /* Keep the native telephone link and the shipping panel as siblings. */
