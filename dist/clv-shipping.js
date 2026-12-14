@@ -34,7 +34,7 @@
     style.textContent = `
       .p-detail-inner table.clv-shipping-active .shipping-options-row,
       .p-detail-inner table.clv-shipping-active .delivery-time-row{display:none!important}
-      .p-detail-inner .clv-shipping{flex:1 0 100%;width:100%;min-width:0;margin:16px 0 0;color:#24211f;font-size:15px;line-height:1.35}
+      .p-detail-inner .clv-shipping{width:100%;min-width:0;margin:16px 0 0;color:#24211f;font-size:15px;line-height:1.35}
       .clv-shipping-title{font:normal 19px/1.3 GTSuperText-Medium,Georgia,serif;margin-bottom:8px}
       .clv-shipping-item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #e6e1dc}
       .clv-shipping-item img{width:38px;height:30px;object-fit:contain}
@@ -106,6 +106,15 @@
       updateTime();
     }
 
+    // clv-all.js keeps the contact link immediately after the purchase block.
+    function position() {
+      const purchase = root.querySelector('.p-to-cart-block');
+      if (!purchase) return false;
+      const next = purchase.nextElementSibling;
+      const anchor = next?.matches('.clv-product-contact') ? next : purchase;
+      if (anchor.nextElementSibling !== box) anchor.after(box);
+      return true;
+    }
     let active, url, controller, timer;
     function reset() {
       controller?.abort();
@@ -123,7 +132,10 @@
         active = url = undefined;
         return;
       }
-      if (!force && table === active && href === url) return;
+      if (!force && table === active && href === url) {
+        if (table?.classList.contains('clv-shipping-active') && !position()) reset();
+        return;
+      }
       reset();
       active = table;
       url = href;
@@ -139,7 +151,7 @@
         const html = await response.text();
         if (request.signal.aborted || !root.contains(link) || link.href !== href) return;
         render(html);
-        table.after(box);
+        if (!position()) return;
         table.classList.add('clv-shipping-active');
       } catch {
         if (controller === request) reset();
