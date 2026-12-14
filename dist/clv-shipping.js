@@ -68,6 +68,53 @@
     renderDates();
   }
 
+  // The theme's .overall-wrapper clips horizontal overflow and traps CSS sticky.
+  // Offset just the gallery, keeping its normal space and the site overflow intact.
+  function followGallery(root) {
+    const gallery = root.querySelector(':scope > .p-image-wrapper');
+    const data = root.querySelector(':scope > .p-data-wrapper');
+    if (!gallery || !data || !window.matchMedia) return;
+    const wide = window.matchMedia('screen and (min-width: 768px)');
+    const header = document.getElementById('header');
+    let pending = false;
+    function update() {
+      pending = false;
+      if (!wide.matches) {
+        gallery.style.removeProperty('--clv-gallery-offset');
+        return;
+      }
+      const frame = root.getBoundingClientRect();
+      const image = gallery.getBoundingClientRect();
+      const details = data.getBoundingClientRect();
+      const columns = image.right <= details.left + 1 || details.right <= image.left + 1;
+      const limit = Math.min(frame.bottom, details.bottom) - frame.top - image.height;
+      let offset = 0;
+      if (columns && image.width && image.height && limit > 0) {
+        // Reserve stable space for the returning header. Tall galleries scroll
+        // normally until their thumbnails have entered the viewport.
+        const top = Math.min((header?.offsetHeight || 0) + 18, window.innerHeight - image.height - 16);
+        offset = Math.max(0, Math.min(top - frame.top, limit));
+      }
+      const value = offset + 'px';
+      if (gallery.style.getPropertyValue('--clv-gallery-offset') !== value)
+        gallery.style.setProperty('--clv-gallery-offset', value);
+    }
+    function schedule() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', schedule);
+    window.addEventListener('pageshow', schedule);
+    window.addEventListener('load', schedule);
+    if (window.ResizeObserver) {
+      const resize = new ResizeObserver(schedule);
+      [root, gallery, data, header].forEach(node => { if (node) resize.observe(node); });
+    }
+    update();
+  }
+
   function init() {
     if (document.body.matches('.ordering-process.in-krok-1') && /^sk/i.test(document.documentElement.lang)
         && !document.getElementById('clv-shipping-style')) return checkout();
@@ -78,6 +125,11 @@
     const style = document.createElement('style');
     style.id = 'clv-shipping-style';
     style.textContent = `
+      @media screen and (min-width:768px){
+        .type-product .p-detail-inner > .p-image-wrapper{
+          position:relative;align-self:flex-start;top:var(--clv-gallery-offset,0px)
+        }
+      }
       .type-product .p-detail-inner .p-to-cart-block .add-to-cart__buttons-wrapper > button.btn.express-checkout-button{border-radius:12px!important}
       .p-detail-inner table.clv-shipping-active .shipping-options-row,
       .p-detail-inner table.clv-shipping-active .delivery-time-row{display:none!important}
@@ -137,6 +189,7 @@
       }
     `;
     document.head.append(style);
+    followGallery(root);
     function el(tag, name, value) {
       const node = document.createElement(tag);
       node.className = 'clv-shipping-'+name;
