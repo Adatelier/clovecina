@@ -33,6 +33,21 @@
   }
 
   function renderCart() {
+    for (const panel of document.querySelectorAll('.in-kosik .summary > .col-md-8')) {
+      panel.classList.add('clv-cart-panel');
+      const coupon = panel.querySelector('.coupon-input');
+      const input = coupon?.querySelector('#discountCouponCode');
+      if (!input || coupon.querySelector('.clv-coupon-info')) continue;
+      const info = document.createElement('div');
+      info.className = 'clv-coupon-info';
+      info.innerHTML = '<label for="discountCouponCode">Máte zľavový kupón?</label><p id="clv-coupon-help">Ak máte zľavový kód, vložte ho sem pred dokončením objednávky. Zľava sa uplatní okamžite v košíku.</p>';
+      coupon.prepend(info);
+      const ids = new Set((input.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+      ids.add('clv-coupon-help');
+      input.setAttribute('aria-describedby', [...ids].join(' '));
+      const submit = coupon.querySelector('[data-testid="buttonSubmitDiscountCoupon"]');
+      if (submit) submit.textContent = 'Uplatniť';
+    }
     const selector = '.in-kosik .summary .delivery-time[data-testid="deliveryTime"]';
     for (const row of document.querySelectorAll(selector)) {
       const source = row.querySelector('strong');
@@ -72,6 +87,34 @@
       .in-kosik .summary .clv-cart-dated > .clv-cart-caption,
       .in-kosik .summary .clv-cart-dated > strong{display:none!important}
       .in-kosik .summary .clv-cart-date{display:inline-block;color:#41702a;font:normal 16px/1.45 GTSuperText-Medium,Georgia,serif}
+
+      .in-kosik .summary .clv-cart-panel{--pad:clamp(16px,2vw,26px);text-align:left}
+      .in-kosik .summary .clv-cart-panel>.coupon-input,.in-kosik .summary .clv-cart-panel>.delivery-time,.in-kosik .summary .clv-cart-panel>.box:has(.extra.delivery){
+        box-sizing:border-box;float:none;width:100%;margin:0;padding:var(--pad);
+        background:#fffefa;border:1px solid #e6dece;border-radius:14px;color:#1a1937}
+      .in-kosik .summary .clv-cart-panel>.coupon-input:has(#discountCouponCode){display:block;background:#faf3e2;margin-bottom:12px}
+      .in-kosik .summary .clv-cart-panel .clv-coupon-info~.toggle-coupon-input-button{display:none!important}
+      .in-kosik .summary .clv-cart-panel .clv-coupon-info label{display:block;color:#1a1937;font:normal 22px/1.2 GTSuperText-Bold,Georgia,serif;margin:0;cursor:text}
+      .in-kosik .summary .clv-cart-panel .clv-coupon-info p{max-width:60ch;margin:7px 0 15px;color:#514b45;font:normal 15px/1.5 GTSuperText-Regular,Georgia,serif}
+      .in-kosik .summary .clv-cart-panel .coupon-input .discount-coupon{display:block!important;float:none;width:100%;padding:0;margin:0}
+      .in-kosik .summary .clv-cart-panel .discount-coupon form.input-group{display:flex;gap:8px;width:100%;max-width:520px;flex-wrap:wrap}
+      .in-kosik .summary .clv-cart-panel .discount-coupon #discountCouponCode{flex:1 1 190px;width:auto;min-width:0;height:46px;border:1px solid #ded2ba;border-radius:12px!important;font-size:16px;padding:0 14px}
+      .in-kosik .summary .clv-cart-panel .discount-coupon form button.btn{flex:0 0 auto;justify-content:center;align-items:center;width:auto;height:46px;margin:0;padding:0 22px;border:0;border-radius:12px!important;background:#fbdf52;color:#1a1937;font:normal 16px/1 GTSuperText-Bold,Georgia,serif;text-transform:none;text-indent:0}
+      .in-kosik .summary .clv-cart-panel .discount-coupon form button.btn::before,.in-kosik .summary .clv-cart-panel .discount-coupon form button.btn::after{display:none!important}
+      .in-kosik .summary .clv-cart-panel .discount-coupon form button.btn:hover{background:#f4d038}
+      .in-kosik .summary .clv-cart-panel .discount-coupon :is(input,button):focus-visible{outline:2px solid #1a1937;outline-offset:2px}
+      .in-kosik .summary .clv-cart-panel>.delivery-time,.in-kosik .summary .clv-cart-panel>.box:has(.extra.delivery){display:block;padding:15px var(--pad)}
+      .in-kosik .summary .clv-cart-panel>.delivery-time:has(+.box .extra.delivery){border-radius:14px 14px 0 0;border-bottom:0;padding-bottom:0}
+      .in-kosik .summary .clv-cart-panel>.delivery-time+.box:has(.extra.delivery){border-radius:0 0 14px 14px;border-top:0;padding-top:12px}
+      .in-kosik .summary .clv-cart-panel>.delivery-time+.box .extra.delivery{border-top:1px solid #e6dece;padding-top:12px}
+      .in-kosik .summary .clv-cart-panel .extra.delivery,.in-kosik .summary .clv-cart-panel .delivery-time .clv-cart-date{display:flex;align-items:center;gap:10px;padding:0;margin:0;color:#41702a;font:normal 16px/1.45 GTSuperText-Medium,Georgia,serif}
+      .in-kosik .summary .clv-cart-panel .extra.delivery strong{font:inherit;color:inherit}
+      .in-kosik .summary .clv-cart-panel .extra.delivery::before,.in-kosik .summary .clv-cart-panel .delivery-time .clv-cart-date::before{content:"";flex:0 0 21px;width:21px;height:21px;margin:0;position:static;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2341702a%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%205h12v12H8m-4%200H2V5m12%204h4l4%205v3h-2m-4%200h-2M8%2017a2%202%200%201%201-4%200%202%202%200%201%201%204%200m12%200a2%202%200%201%201-4%200%202%202%200%201%201%204%200%22%2F%3E%3C%2Fsvg%3E")}
+      .in-kosik .summary .clv-cart-panel .delivery-time .clv-cart-date::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2341702a%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h16v16H4zM8%203v4m8-4v4M4%2010h16M8%2015l3%203%205-5%22%2F%3E%3C%2Fsvg%3E")}
+      @media(max-width:540px){
+        .in-kosik .summary .clv-cart-panel .discount-coupon form button.btn,.in-kosik .summary .clv-cart-panel .discount-coupon #discountCouponCode{flex-basis:100%;width:100%}
+        .in-kosik .summary .clv-cart-panel .extra.delivery,.in-kosik .summary .clv-cart-panel .delivery-time .clv-cart-date{font-size:15px}
+      }
     ` : '#order-shipping-methods .payment-info .clv-checkout-date{display:block;margin:3px 0 0;color:#41702a;font:normal 14px/1.35 GTSuperText-Regular,Georgia,serif;white-space:normal;pointer-events:none}';
     document.head.append(style);
     function renderDates() {
