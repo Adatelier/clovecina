@@ -9,7 +9,7 @@
     timeZone:'UTC', weekday:'long', day:'numeric', month:'numeric'
   });
 
-  function arrival(now) {
+  function arrival(now, earliest) {
     const p = Object.fromEntries(clock.formatToParts(now).map(x => [x.type, Number(x.value)]));
     const date = new Date(Date.UTC(p.year, p.month-1, p.day));
     const weekday = () => date.getUTCDay() % 6 !== 0;
@@ -20,16 +20,62 @@
       days++;
       if (weekday()) left--;
     }
+    if (earliest && earliest > date) {
+      days += (earliest - date) / 86400000;
+      date.setTime(earliest);
+      while (!weekday()) {
+        date.setUTCDate(date.getUTCDate()+1);
+        days++;
+      }
+    }
     const prefix = days === 1 ? 'Zajtra · ' : days === 2 ? 'Pozajtra · ' : '';
     return prefix + calendar.format(date);
   }
 
-  function checkout() {
+  function renderCart() {
+    const selector = '.in-kosik .summary .delivery-time[data-testid="deliveryTime"]';
+    for (const row of document.querySelectorAll(selector)) {
+      const source = row.querySelector('strong');
+      const original = source?.textContent.trim() || '';
+      const match = original.match(/(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})$/);
+      let caption = row.querySelector('.clv-cart-caption');
+      let label = row.querySelector('.clv-cart-date');
+      if (!match) {
+        label?.remove();
+        row.classList.remove('clv-cart-dated');
+        continue;
+      }
+      const earliest = new Date(Date.UTC(+match[3], +match[2]-1, +match[1]));
+      const value = 'Doručenie: ' + arrival(new Date(), earliest);
+      if (!caption) {
+        const text = [...row.childNodes].find(n => n.nodeType === 3 && /Doručenie možné do/i.test(n.textContent));
+        if (!text) continue;
+        caption = document.createElement('span');
+        caption.className = 'clv-cart-caption';
+        text.replaceWith(caption);
+        caption.append(text);
+      }
+      if (!label) {
+        label = document.createElement('span');
+        label.className = 'clv-cart-date';
+        row.append(label);
+      }
+      if (label.textContent !== value) label.textContent = value;
+      row.classList.add('clv-cart-dated');
+    }
+  }
+
+  function checkout(cart = false) {
     const style = document.createElement('style');
     style.id = 'clv-shipping-style';
-    style.textContent = '#order-shipping-methods .payment-info .clv-checkout-date{display:block;margin:3px 0 0;color:#41702a;font:normal 14px/1.35 GTSuperText-Regular,Georgia,serif;white-space:normal;pointer-events:none}';
+    style.textContent = cart ? `
+      .in-kosik .summary .clv-cart-dated > .clv-cart-caption,
+      .in-kosik .summary .clv-cart-dated > strong{display:none!important}
+      .in-kosik .summary .clv-cart-date{display:inline-block;color:#41702a;font:normal 16px/1.45 GTSuperText-Medium,Georgia,serif}
+    ` : '#order-shipping-methods .payment-info .clv-checkout-date{display:block;margin:3px 0 0;color:#41702a;font:normal 14px/1.35 GTSuperText-Regular,Georgia,serif;white-space:normal;pointer-events:none}';
     document.head.append(style);
     function renderDates() {
+      if (cart) return renderCart();
       const group = document.getElementById('order-shipping-methods');
       if (!group) return;
       const date = arrival(new Date());
@@ -60,7 +106,7 @@
       requestAnimationFrame(() => { pending = false; renderDates(); });
     }
     new MutationObserver(schedule).observe(document.body, {
-      childList:true, subtree:true, attributes:true, attributeFilter:['for']
+      childList:true, subtree:true, characterData:cart, attributes:true, attributeFilter:['for']
     });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
     window.addEventListener('pageshow', schedule);
@@ -116,8 +162,8 @@
   }
 
   function init() {
-    if (document.body.matches('.ordering-process.in-krok-1') && /^sk/i.test(document.documentElement.lang)
-        && !document.getElementById('clv-shipping-style')) return checkout();
+    if (document.body.matches('.ordering-process.in-krok-1, .ordering-process.in-kosik') && /^sk/i.test(document.documentElement.lang)
+        && !document.getElementById('clv-shipping-style')) return checkout(document.body.classList.contains('in-kosik'));
     if (!document.body.matches('.type-product') || !/^sk/i.test(document.documentElement.lang)
         || document.getElementById('clv-shipping-style')) return;
     const root = document.querySelector('.p-detail-inner');
