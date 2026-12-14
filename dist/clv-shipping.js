@@ -1,4 +1,4 @@
-/* Človečina – shipping on Slovak product pages */
+/* Človečina – shipping on Slovak product pages and checkout */
 (() => {
   'use strict';
   const clock = new Intl.DateTimeFormat('sk-SK', {
@@ -24,7 +24,53 @@
     return prefix + calendar.format(date);
   }
 
+  function checkout() {
+    const style = document.createElement('style');
+    style.id = 'clv-shipping-style';
+    style.textContent = '#order-shipping-methods .payment-info .clv-checkout-date{display:block;margin:3px 0 0;color:#41702a;font:normal 14px/1.35 GTSuperText-Regular,Georgia,serif;white-space:normal;pointer-events:none}';
+    document.head.append(style);
+    function renderDates() {
+      const group = document.getElementById('order-shipping-methods');
+      if (!group) return;
+      const date = arrival(new Date());
+      for (const info of group.querySelectorAll('label .payment-info')) {
+        const id = info.closest('label').htmlFor;
+        let note = info.querySelector('.clv-checkout-date');
+        // Only the verified Slovak shipping methods share this schedule.
+        const pickup = id === 'shippingId-4';
+        if (!pickup && id !== 'shippingId-27' && id !== 'shippingId-6') {
+          note?.remove();
+          continue;
+        }
+        const value = pickup ? 'Kedykoľvek po dohode' : 'Doručenie: ' + date;
+        if (!note) {
+          note = document.createElement('span');
+          note.className = 'clv-checkout-date';
+          const branch = info.querySelector('.sublabel');
+          if (branch) branch.before(note);
+          else info.append(note);
+        }
+        if (note.textContent !== value) note.textContent = value;
+      }
+    }
+    let pending = false;
+    function schedule() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { pending = false; renderDates(); });
+    }
+    new MutationObserver(schedule).observe(document.body, {
+      childList:true, subtree:true, attributes:true, attributeFilter:['for']
+    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
+    window.addEventListener('pageshow', schedule);
+    setInterval(schedule, 10000);
+    renderDates();
+  }
+
   function init() {
+    if (document.body.matches('.ordering-process.in-krok-1') && /^sk/i.test(document.documentElement.lang)
+        && !document.getElementById('clv-shipping-style')) return checkout();
     if (!document.body.matches('.type-product') || !/^sk/i.test(document.documentElement.lang)
         || document.getElementById('clv-shipping-style')) return;
     const root = document.querySelector('.p-detail-inner');
