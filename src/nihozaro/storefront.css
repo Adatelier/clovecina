@@ -1,0 +1,14 @@
+html[lang=pl] .flags-extra .flag.flag-discount::before{content:"Rabat"!important}
+html[lang=pl] .siteCookies__form .siteCookies__text::before{content:"Dbamy o Twoją prywatność"!important}
+#header .site-name a img{width:205px;height:auto;max-width:100%;object-fit:contain}
+body.type-product .p-main-image>img{max-width:100%;height:auto}
+body.type-product .basic-description .custom-add-to-cart button:disabled{cursor:not-allowed}
+body.type-product .basic-description :is(p,li,summary,blockquote){font-size:14pt}
+.clv-card-zoom{display:block;cursor:zoom-in}
+.clv-zoom{background:transparent;border:0;max-width:min(95vw,1000px);max-height:92vh;padding:0;overflow:visible}
+.clv-zoom::backdrop{background:#161916bc}
+.clv-zoom img{display:block;max-height:86vh;width:auto;max-width:100%;height:auto;border-radius:12px}
+.clv-zoom button{position:absolute;right:5px;top:5px;background:white;color:#212122;border:1px solid #ddd;border-radius:50%;font:26px/1 Arial;width:40px;height:40px;cursor:pointer;z-index:2}
+@media(max-width:767px){#header .site-name a img{width:140px}}
+@media(min-width:768px){.type-product #content.narrow{width:100%;flex:1 1 100%;max-width:100%}.type-product #content-wrapper>.content-wrapper-in{flex-wrap:wrap}.type-product #content-wrapper .sidebar-left{order:2;width:100%}}
+
