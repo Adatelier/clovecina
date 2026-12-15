@@ -18,7 +18,7 @@
     const gift=$('.menu-item-716',menu)||link('/swieta-i-prezenty/','Święta i prezenty');
     gift.classList.add('clv-present');
     menu.prepend(gift);
-    const more=[link(pair+'#clv-parova-hodnotenia','Opinie','clv-ratings'),link(blog,'Blog','clv-blog')];
+    const more=[link('/opinie-o-sklepie/','Opinie','clv-ratings'),link(blog,'Blog','clv-blog')];
     const right=html('<nav class="visible navigation-right clv-navigation-right" aria-label="Opinie i blog"><div class="navigation-in menu"><ul class="menu-level-1" role="menubar"></ul></div></nav>');
     const help=html('<a id="nvxt-header-contact" class="nvxt-contact-box" href="tel:+421907617851">'+contact+'</a>');
     const left=html('<div class="navigation-block"></div>');
@@ -48,6 +48,7 @@
     column.before(block);block.append(column);
     const left=html('<div class="tabs-content carousel-content carousel"><div class="carousel-left-panel"><picture class="carousel-hero-picture"><source media="(min-width: 768px)" srcset="'+img(0)+'"><img class="carousel-image" fetchpriority="high" src="'+img(0)+'" width="1000" height="912" alt="Nihozaro Uniwersalna 2"></picture><span class="extended-banner-texts"><span class="extended-banner-title">Gry karciane do rozmów</span><span class="extended-banner-text"><strong>Dajmy sobie więcej<br></strong>uwagi, szczerości i bliskości</span><a href="'+shop+'"><span class="extended-banner-link">Poznaj nasze gry</span></a></span></div><div class="carousel-right-panel"></div></div>');
     column.prepend(left);
+    $('.carousel-left-panel',left).prepend(html('<span class="carousel-image carousel-image-label clv-hero-label"><b>Nr 1</b>Najlepiej sprzedająca się<br>gra do rozmów na Słowacji</span>'));
     const inner=$('.carousel-inner',slide);inner.style.removeProperty('min-height');
     const names=['Rozmowy przy choince','Daniela i Alexandra z grami Nihozaro','Nihozaro z przyjaciółmi','Nihozaro dla par','Nihozaro Rodzice i dzieci'];
     const targets=['/swieta-i-prezenty/',about,uni,pair,kids];
@@ -61,12 +62,72 @@
     }
     const group=$('.homepage-products-heading-2');
     if(group)group.innerHTML='<span>Nasze gry wnoszą więcej</span> <span class="txt-blue clv-changing"><span>uwagi</span><span>zaufania</span><span>bliskości</span><span>otwartości</span></span>';
-    const heading=$('.welcome-wrapper>h1,.welcome-wrapper>.h1,.welcome-wrapper>h2');
+    const heading=$('.welcome-wrapper>h1,.welcome-wrapper>.h1,.welcome-wrapper>h2,.welcome-wrapper .welcome>.h1');
     if(heading&&heading.innerText.trim()==='Gry karciane do rozmów')heading.classList.add('sr-only');
+    const products=$('.in-index .products-wrapper');
+    if(products&&!$('.btn-link-fill',products))products.append(html('<div class="text-center txt-c margin-top-2"><a class="btn-link-fill" href="'+shop+'">Poznaj wszystkie produkty</a></div>'));
+    initHomeCards();
+  }
+  function initHomeCards(){
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    const mobile=matchMedia('(max-width:767px)');
+    const panels=new Map();
+    const observer='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+      entries.forEach(entry=>panels.get(entry.target)?.(entry.isIntersecting));
+    },{threshold:0.15}) : null;
+    for (const [selector,questions] of [['#clv-pytania .card-style',true],['#clv-opinie-graczy .clv-opinions',false]]){
+      const strip=$(selector);
+      if(!strip||strip.childElementCount<2)continue;
+      const controls=html('<div class="clv-slider-actions" role="group" aria-label="'+(questions?'Wybierz pytanie':'Przewijaj opinie')+'"></div>');
+      strip.after(controls);
+      let timer,visible=false,paused=false;
+      const cards=[...strip.children];
+      const step=()=>cards[1].offsetLeft-cards[0].offsetLeft;
+      function move(index){
+        const x=step()*index, end=strip.scrollWidth-strip.clientWidth;
+        strip.scrollTo({left:x<0?end:strip.scrollLeft>=end-1&&x>end+1?0:Math.min(x,end),behavior:reduced.matches?'instant':'smooth'});
+      }
+      function shift(dir){const w=step();if(w>0)move(Math.round(strip.scrollLeft/w)+dir)}
+      const pause=html('<button type="button" class="clv-slider-pause" aria-label="Wstrzymaj przewijanie">Ⅱ</button>');
+      function schedule(){
+        clearTimeout(timer);
+        if(visible&&!paused&&!document.hidden&&!reduced.matches&&(!questions||mobile.matches)&&strip.scrollWidth>strip.clientWidth+1){
+          timer=setTimeout(()=>{shift(1);schedule()},4000)
+        }
+      }
+      function stop(value){
+        paused=value;pause.setAttribute('aria-label',paused?'Wznów przewijanie':'Wstrzymaj przewijanie');
+        pause.textContent=paused?'▶':'Ⅱ';schedule()
+      }
+      if(questions){
+        cards.forEach((card,i)=>{
+          const button=html('<button type="button" class="clv-question-dot" aria-label="Pytanie '+(i+1)+'" aria-current="'+(i===0)+'"></button>');
+          button.addEventListener('click',()=>{stop(true);move(i)});controls.append(button);
+        });
+        const dots=[...controls.children];
+        let current=0;
+        strip.addEventListener('scroll',()=>{
+          const i=Math.round(strip.scrollLeft/Math.max(1,strip.clientWidth));
+          if(current!==i&&dots[i]){dots[current].setAttribute('aria-current','false');dots[i].setAttribute('aria-current','true');current=i}
+        },{passive:true});
+        mobile.addEventListener('change',schedule)
+      }else{
+        for(const [delta,title,icon] of [[-1,'Poprzednia opinia','‹'],[1,'Następna opinia','›']]){
+          const btn=html('<button type="button" aria-label="'+title+'">'+icon+'</button>');
+          btn.addEventListener('click',()=>{stop(true);shift(delta)});controls.append(btn)
+        }
+      }
+      if(observer)controls.append(pause);
+      pause.addEventListener('click',()=>stop(!paused));
+      for(const event of ['pointerdown','keydown','focusin'])strip.addEventListener(event,()=>stop(true),{passive:true});
+      strip.addEventListener('mouseenter',()=>clearTimeout(timer));strip.addEventListener('mouseleave',schedule);
+      document.addEventListener('visibilitychange',schedule);reduced.addEventListener('change',schedule);
+      panels.set(strip,active=>{visible=active;schedule()});observer?.observe(strip);
+    }
   }
   function benefits(){
     for(const banner of document.querySelectorAll('.benefitBanner')){
-      const data=[['14 lat','budujemy bliskość',about],['Rozmowy,','które was zachwycą',shop],['Ponad','1 700 pytań',shop],['100 000+','miłośników Nihozaro',pair+'#clv-parova-hodnotenia']];
+      const data=[['14 lat','budujemy bliskość',about],['Rozmowy,','które was zachwycą',shop],['Ponad','1 700 pytań','/#clv-pytania'],['100 000+','miłośników Nihozaro','/opinie-o-sklepie/']];
       for(const row of [...banner.querySelectorAll('.benefitBanner__item')]){
         const title=$('.benefitBanner__title',row),i=data.findIndex(([txt])=>title?.textContent.trim().startsWith(txt));
         if(i<0)continue;
@@ -106,6 +167,11 @@
     const form=$('#product-detail-form'),short=$('.p-data-wrapper .p-short-description');
     if(!form||!short)return;
     gallery();
+    for(const [target,old,label] of [['description','Opis','Opis produktu'],['extendedDescription','Parametry produktu','Parametry']]){
+      for(const a of document.querySelectorAll('.shp-tab-link[href="#'+target+'"],.shp-accordion-link[href="#'+target+'"]')){
+        if(!a.childElementCount && a.textContent.trim()===old)a.textContent=label
+      }
+    }
     if(!short.closest('.p-short-description-block')){
       const wrapper=html('<div class="p-short-description-block"></div>');
       short.before(wrapper);wrapper.append(short);short.id='clv-short-body';
