@@ -203,3 +203,27 @@ body.type-product .basic-description .custom-add-to-cart button{border-radius:10
   -webkit-line-clamp:unset;display:block;max-height:none;height:auto;white-space:normal;
   overflow-wrap:anywhere
 }
+
+/* Same table geometry as the SK selection, with room for Polish titles and PLN. */
+.clv-offer-panel[hidden]{display:none!important}
+.clv-offer-panel{box-sizing:border-box;width:100%;margin:20px 0 0;padding:0 12px;border:1px solid #f2f2f2;box-shadow:0 0 8px #0000001a;color:#161616;background:#fff;text-align:left}
+.clv-offer-panel .clv-offer-heading{font:400 16px/1.1 GTSuperText-Regular,Georgia,serif;color:#333;text-align:left;text-transform:none;letter-spacing:normal;margin:20px 0 10px;padding:0}
+.clv-offer-panel .clv-offer-list{list-style:none;padding:0;margin:0 0 12px}
+.clv-offer-panel .clv-offer-item{list-style:none;display:flex;align-items:center;gap:6px;min-height:96px;padding:10px 0;margin:0;border-bottom:1px solid #eee}
+.clv-offer-panel .clv-offer-item:last-child{border-bottom:0}
+.clv-offer-panel .clv-offer-item:before{display:none}
+.clv-offer-panel .clv-offer-link{min-width:0;flex:1;display:flex;align-items:center;gap:8px;font:400 14px/1.45 GTSuperText-Regular,Georgia,serif;text-decoration:none;color:#546b79}
+.clv-offer-link:hover .clv-offer-name{text-decoration:underline}
+.clv-offer-link .clv-offer-image{flex:0 0 auto;width:clamp(58px,18vw,90px);height:auto;aspect-ratio:4/3;object-fit:contain}
+.clv-offer-info{display:block;min-width:0;overflow-wrap:anywhere}
+.clv-offer-name,.clv-offer-availability{display:block}
+.clv-offer-availability{font-size:13px;color:#555;line-height:1.7}
+.clv-offer-prices{display:flex;flex-wrap:wrap;column-gap:8px;align-items:baseline;color:#aa2c14;line-height:1.45}
+.clv-offer-prices>*{white-space:nowrap}
+.clv-offer-current{font-weight:600;color:#111}
+.clv-offer-panel .clv-offer-add{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;margin:0;border:1px solid #fbdf52;background:#fbdf52;color:#181818;cursor:pointer;font:400 27px/1 Arial,sans-serif;padding:0}
+.clv-offer-panel .clv-offer-add:hover{background:#ffea82}
+.clv-offer-panel :is(a,button):focus-visible{outline:2px solid #27516a;outline-offset:3px}
+.cart-inner>.clv-offer-panel{margin-bottom:20px}
+@media(min-width:480px){.clv-offer-panel{padding:0 24px}.clv-offer-panel .clv-offer-item{padding:10px;min-height:100px;gap:18px}.clv-offer-panel .clv-offer-link{gap:10px}.clv-offer-prices{column-gap:12px}}
+@media(min-width:1200px){.p-data-wrapper .clv-offer-link{max-width:370px}.p-data-wrapper .clv-offer-add{margin-left:auto}}
