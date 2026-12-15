@@ -5,7 +5,7 @@
   const img=n=>cdn+'home-'+String(n).padStart(2,'0')+'.webp';
   const $=(query,root=document)=>root.querySelector(query);
   function html(markup){const t=document.createElement('template');t.innerHTML=markup.trim();return t.content.firstElementChild}
-  const about='/nasza-historia/', shop='/gry-karciane/', blog='/blog/';
+  const shop='/gry-karciane/', blog='/blog/';
   const gamesTitle='<span>Nasze gry wnoszą więcej</span> <span class="txt-blue clv-changing"><span>uwagi</span><span>zaufania</span><span>bliskości</span><span>otwartości</span></span>';
   const contact='<img class="nvxt-contact-photo" src="https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/documents/upload/adatelier/kontakt.webp" alt="" width="46" height="46" decoding="async"><span class="nvxt-contact-text"><span class="nvxt-contact-label">Chętnie doradzimy</span><span class="nvxt-contact-phone">+421 907 617 851</span></span>';
   function header(){
@@ -205,15 +205,18 @@
   }
   function benefits(){
     for(const banner of document.querySelectorAll('.benefitBanner')){
-      const data=[['14 lat','budujemy bliskość',about],['Rozmowy,','które was zachwycą',shop],['Ponad','1 700 pytań','/#clv-pytania'],['100 000+','miłośników Nihozaro','/opinie-o-sklepie/']];
+      const order=['14 lat','Rozmowy,','Ponad','100 000+'];
       for(const row of [...banner.querySelectorAll('.benefitBanner__item')]){
-        const title=$('.benefitBanner__title',row),i=data.findIndex(([txt])=>title?.textContent.trim().startsWith(txt));
+        const title=$('.benefitBanner__title',row),i=order.findIndex(txt=>title?.textContent.trim().startsWith(txt));
         if(i<0)continue;
-        const icon=$('img',row),link=$('a',row),label=$('.benefitBanner__data',row)||title.parentElement;
+        const icon=$('img',row),label=$('.benefitBanner__data',row);
         row.style.order=String(i+1);
-        if(link)link.href=data[i][2];
-        if(icon){icon.removeAttribute('data-src');icon.removeAttribute('srcset');icon.src=img(i+25);icon.alt='';icon.width=98;icon.height=84}
-        if(label!==link&&label!==row&&!label.querySelector('img')){label.replaceChildren(title);title.innerHTML=data[i][0]+'<br>'+data[i][1]}
+        // Keep Shoptet in charge of the destination, icon and lazy loading.
+        if(icon)icon.alt='';
+        if(label&&!label.children.length&&label.textContent.trim()){
+          title.append(document.createElement('br'),label.textContent.trim());
+          label.replaceChildren(title);
+        }
       }
       if(banner.classList.contains('position--benefitHomepage')&&!$('.benefits-heading',banner))banner.prepend(html('<div class="homepage-group-title homepage-group-title--centered h4 quote-char benefits-heading">Nihozaro<br><strong>uratowało nasz związek</strong></div>'))
     }
