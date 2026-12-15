@@ -9,7 +9,7 @@ assert re.fullmatch('[a-f0-9]{40}',sys.argv[1])
 cards=json.loads((dist/'cards.json').read_text())
 names={44:'Nihozaro Uniwersalna 2',47:'Nihozaro dla par',50:'Nihozaro Rodzice i dzieci',53:'Nihozaro Nastolatek',56:'Zestaw 2 gier Nihozaro — Uniwersalna 2 i dla par',59:'Zestaw 2 gier Nihozaro — Rodzice i dzieci oraz Nastolatek',62:'Zestaw 3 gier Nihozaro — Uniwersalna 2, dla par oraz Rodzice i dzieci',65:'Zestaw 4 gier Nihozaro — Bestsellery'}
 feed=ET.Element('SHOP')
-for pid in names:
+for pid in (44,47,50,53):
  images=sorted(media.glob(f'gallery-{pid}-*.webp'))
  if not images:continue
  product=ET.SubElement(feed,'SHOPITEM')
