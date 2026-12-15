@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SHOP>
+  <SHOPITEM>
+    <CODE>44</CODE>
+    <IMAGES>
+      <IMAGE description="Nihozaro Uniwersalna 2">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-01.webp</IMAGE>
+      <IMAGE description="Jaka cecha wyróżnia twoją rodzinę i jak ci to pomogło w życiu?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-02.webp</IMAGE>
+      <IMAGE description="Co lubisz w swoim życiu?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-03.webp</IMAGE>
+      <IMAGE description="Z którego swojego „nie” ostatnio czujesz dumę?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-04.webp</IMAGE>
+      <IMAGE description="Jakie największe zmiany widzisz we mnie, odkąd mnie znasz?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-05.webp</IMAGE>
+      <IMAGE description="Na luzie">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-06.webp</IMAGE>
+      <IMAGE description="Odwaga">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-07.webp</IMAGE>
+      <IMAGE description="Która decyzja w twoim życiu była jak dotąd najtrudniejsza? Co ci przyniosła?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-08.webp</IMAGE>
+      <IMAGE description="Kto jest ci najbliższy na tym etapie życia? Co wnoszą do twojego życia?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-09.webp</IMAGE>
+      <IMAGE description="Jak mnie postrzegasz jako człowieka? Opisz mnie jednym słowem, zdaniem, obrazem.">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-10.webp</IMAGE>
+      <IMAGE description="Czy są w twoim życiu wydarzenia, do których często wracasz myślami? Jakie? Dlaczego wciąż są w tobie żywe?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-11.webp</IMAGE>
+      <IMAGE description="Godzina prawdy">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-12.webp</IMAGE>
+      <IMAGE description="Gdyby to była nasza ostatnia rozmowa, co mam koniecznie wiedzieć?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-13.webp</IMAGE>
+      <IMAGE description="O co bogatsze jest dzięki mnie twoje życie?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-14.webp</IMAGE>
+      <IMAGE description="Gdyby wymazano ci pamięć i można było zachować tylko jedno wspomnienie, które by to było?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-15.webp</IMAGE>
+      <IMAGE description="Czy jest coś, co chcemy sobie wybaczyć albo za co chcemy się przeprosić?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-16.webp</IMAGE>
+      <IMAGE description="Nihozaro Uniwersalna 2 – zdjęcie 17">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-22.webp</IMAGE>
+      <IMAGE description="Nihozaro Uniwersalna 2 – zdjęcie 18">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-23.webp</IMAGE>
+      <IMAGE description="Nihozaro Uniwersalna 2 – zdjęcie 19">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-24.webp</IMAGE>
+      <IMAGE description="Nihozaro Uniwersalna 2 – zdjęcie 20">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-25.webp</IMAGE>
+      <IMAGE description="Nihozaro Uniwersalna 2 – zdjęcie 21">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-26.webp</IMAGE>
+      <IMAGE description="Nihozaro Uniwersalna 2 – zdjęcie 22">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-27.webp</IMAGE>
+      <IMAGE description="Nihozaro Uniwersalna 2 – zdjęcie 23">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-28.webp</IMAGE>
+      <IMAGE description="Nihozaro Uniwersalna 2 – zdjęcie 24">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-29.webp</IMAGE>
+      <IMAGE description="Nihozaro Uniwersalna 2 – zdjęcie 25">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-30.webp</IMAGE>
+      <IMAGE description="Nihozaro Uniwersalna 2 – zdjęcie 26">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-31.webp</IMAGE>
+      <IMAGE description="Nihozaro Uniwersalna 2 – zdjęcie 27">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-32.webp</IMAGE>
+      <IMAGE description="Nihozaro Uniwersalna 2 – zdjęcie 28">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-34.webp</IMAGE>
+      <IMAGE description="Nihozaro Uniwersalna 2 – zdjęcie 29">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-44-35.webp</IMAGE>
+    </IMAGES>
+  </SHOPITEM>
+  <SHOPITEM>
+    <CODE>47</CODE>
+    <IMAGES>
+      <IMAGE description="Nihozaro dla par">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-01.webp</IMAGE>
+      <IMAGE description="Do której sytuacji w naszym związku chcesz wrócić i zachować się inaczej? Jak?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-02.webp</IMAGE>
+      <IMAGE description="Przypomnij sobie chwilę lub okres, kiedy dotarło do ciebie, że chcesz ze mną być. Jakie były twoje główne powody? Co cię do mnie przyciągnęło?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-03.webp</IMAGE>
+      <IMAGE description="W jakich sprawach możesz na mnie w pełni polegać, a w jakich widzisz u mnie jeszcze pole do poprawy?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-04.webp</IMAGE>
+      <IMAGE description="Jak rozumiesz zdrowy, pełen życia związek? Jak wygląda w twoich oczach?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-05.webp</IMAGE>
+      <IMAGE description="Związek">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-06.webp</IMAGE>
+      <IMAGE description="Intymność">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-07.webp</IMAGE>
+      <IMAGE description="Co na pewno cię rozpala, a co z kolei zupełnie „wyłącza”?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-08.webp</IMAGE>
+      <IMAGE description="Co dziś powiesz o seksualności sobie z czasów nastoletnich? Co warto już wtedy wiedzieć z tego, czego nauczyło cię życie?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-09.webp</IMAGE>
+      <IMAGE description="Jak według ciebie wygląda kochanie się, które daje ci siłę?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-10.webp</IMAGE>
+      <IMAGE description="Nihozaro dla par – zdjęcie 11">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-13.webp</IMAGE>
+      <IMAGE description="Nihozaro dla par – zdjęcie 12">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-16.webp</IMAGE>
+      <IMAGE description="Nihozaro dla par – zdjęcie 13">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-17.webp</IMAGE>
+      <IMAGE description="Nihozaro dla par – zdjęcie 14">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-18.webp</IMAGE>
+      <IMAGE description="Nihozaro dla par – zdjęcie 15">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-19.webp</IMAGE>
+      <IMAGE description="Nihozaro dla par – zdjęcie 16">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-20.webp</IMAGE>
+      <IMAGE description="Nihozaro dla par – zdjęcie 17">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-21.webp</IMAGE>
+      <IMAGE description="Nihozaro dla par – zdjęcie 18">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-47-22.webp</IMAGE>
+    </IMAGES>
+  </SHOPITEM>
+  <SHOPITEM>
+    <CODE>50</CODE>
+    <IMAGES>
+      <IMAGE description="Nihozaro Rodzice i dzieci">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-01.webp</IMAGE>
+      <IMAGE description="Gdyby cały dzień mógł wyglądać tak, jak chcesz, co byśmy robili? Co byłoby dozwolone?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-02.webp</IMAGE>
+      <IMAGE description="Narysujmy naszą rodzinę. Możemy zrobić to razem albo każdy osobno, a potem pokażemy sobie rysunki.">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-03.webp</IMAGE>
+      <IMAGE description="Czy przeszkadza ci coś, co robią twoi rodzice? Jak ma to wyglądać inaczej?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-04.webp</IMAGE>
+      <IMAGE description="Co bywa dla ciebie trudne w przyjaźni?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-05.webp</IMAGE>
+      <IMAGE description="Gdyby trzeba było opisać siebie trzema słowami, które by to były?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-06.webp</IMAGE>
+      <IMAGE description="Spróbuj opisać relację z każdym ze swoich dzieci. Co ci daje, w czym jest wyjątkowa, a co może być w niej trudniejsze?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-07.webp</IMAGE>
+      <IMAGE description="Jakie mocne strony ma każde z twoich dzieci? W czym, twoim zdaniem, potrzebują więcej wsparcia i akceptacji?">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-08.webp</IMAGE>
+      <IMAGE description="Opisz każde ze swoich dzieci trzema słowami, które najlepiej je oddają.">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-09.webp</IMAGE>
+      <IMAGE description="Rodzice poświęcą dzieciom godzinę, podczas której zgodzą się na wszystko, co dzieci zechcą z nimi robić. Mogą bawić się w dowolny sposób albo spędzić czas dokładnie tak, jak wymarzą sobie dzieci.">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-10.webp</IMAGE>
+      <IMAGE description="Wprowadźcie radę rodzinną. Wybierzcie dzień tygodnia, w którym będzie się regularnie odbywać. Na radzie każdy może powiedzieć, co mu się w rodzinie podoba, a co nie i co chciałby zmienić. Przyjmijcie szczerość z radością i doceńcie ją. Nigdy nie wypominajcie nikomu propozycji, którą odważył się podzielić z innymi.">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-11.webp</IMAGE>
+      <IMAGE description="Rodzice i dzieci">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-12.webp</IMAGE>
+      <IMAGE description="Rodzice">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-13.webp</IMAGE>
+      <IMAGE description="Rodzina">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-14.webp</IMAGE>
+      <IMAGE description="Nihozaro Rodzice i dzieci – zdjęcie 15">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-18.webp</IMAGE>
+      <IMAGE description="Nihozaro Rodzice i dzieci – zdjęcie 16">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-19.webp</IMAGE>
+      <IMAGE description="Nihozaro Rodzice i dzieci – zdjęcie 17">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-20.webp</IMAGE>
+      <IMAGE description="Nihozaro Rodzice i dzieci – zdjęcie 18">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-21.webp</IMAGE>
+      <IMAGE description="Nihozaro Rodzice i dzieci – zdjęcie 19">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-24.webp</IMAGE>
+      <IMAGE description="Nihozaro Rodzice i dzieci – zdjęcie 20">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-25.webp</IMAGE>
+      <IMAGE description="Nihozaro Rodzice i dzieci – zdjęcie 21">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-26.webp</IMAGE>
+      <IMAGE description="Nihozaro Rodzice i dzieci – zdjęcie 22">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-27.webp</IMAGE>
+      <IMAGE description="Nihozaro Rodzice i dzieci – zdjęcie 23">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-28.webp</IMAGE>
+      <IMAGE description="Nihozaro Rodzice i dzieci – zdjęcie 24">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-50-30.webp</IMAGE>
+    </IMAGES>
+  </SHOPITEM>
+  <SHOPITEM>
+    <CODE>53</CODE>
+    <IMAGES>
+      <IMAGE description="Nihozaro Nastolatek">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-53-01.webp</IMAGE>
+      <IMAGE description="Nihozaro Nastolatek – zdjęcie 2">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-53-02.webp</IMAGE>
+      <IMAGE description="Nihozaro Nastolatek – zdjęcie 3">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-53-03.webp</IMAGE>
+      <IMAGE description="Nihozaro Nastolatek – zdjęcie 4">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-53-04.webp</IMAGE>
+      <IMAGE description="Nihozaro Nastolatek – zdjęcie 5">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-53-05.webp</IMAGE>
+      <IMAGE description="Nihozaro Nastolatek – zdjęcie 6">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-53-09.webp</IMAGE>
+      <IMAGE description="Nihozaro Nastolatek – zdjęcie 7">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-53-10.webp</IMAGE>
+      <IMAGE description="Nihozaro Nastolatek – zdjęcie 8">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-53-11.webp</IMAGE>
+      <IMAGE description="Nihozaro Nastolatek – zdjęcie 9">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-53-12.webp</IMAGE>
+      <IMAGE description="Nihozaro Nastolatek – zdjęcie 10">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-53-13.webp</IMAGE>
+      <IMAGE description="Nihozaro Nastolatek – zdjęcie 11">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-53-14.webp</IMAGE>
+      <IMAGE description="Nihozaro Nastolatek – zdjęcie 12">https://cdn.jsdelivr.net/gh/Adatelier/clovecina@3b6be7a56286d17eaf5d80f4827fde9e1c5e14e1/dist/nihozaro/media/gallery-53-16.webp</IMAGE>
+    </IMAGES>
+  </SHOPITEM>
+</SHOP>
