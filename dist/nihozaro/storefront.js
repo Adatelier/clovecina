@@ -203,7 +203,14 @@
   const cover=id=>media+'gallery-'+id+'-01.webp';
   function ready(){
     const logo=document.querySelector('#header .site-name a');
-    if(logo){logo.setAttribute('aria-label','Nihozaro');setImage(logo.querySelector('img'),media+'nihozaro.webp','Nihozaro',1000,129)}
+    if(logo){
+      logo.setAttribute('aria-label','Nihozaro');
+      const badge=logo.querySelector('img');
+      if(badge){
+        badge.width=1000;badge.height=129;badge.alt='Nihozaro';
+        if(badge.getAttribute('src')?.includes('/user/logos/shoptet-logo.'))setImage(badge,media+'nihozaro.webp','Nihozaro',1000,129);
+      }
+    }
     const pid=getId(location.href), hero=document.querySelector('.p-image .p-main-image');
     if(pid&&hero&&hero.querySelector('img[src*="missing_images"]')){
       const title=document.querySelector('h1')?.textContent.trim()||'Nihozaro';

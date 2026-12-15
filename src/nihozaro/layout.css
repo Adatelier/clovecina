@@ -143,3 +143,18 @@ body.type-product .basic-description .custom-add-to-cart button{border-radius:10
  #header .header-top .navigation-buttons>.top-nav-button-login{margin:0!important}
  #header .header-top .navigation-buttons .clv-navigation-right{padding:0!important;margin-right:3px!important}
 }
+
+/* Names of sets and text-only categories need room for Polish inflection. */
+.type-category .subcategories:not(.with-image) li a .text{
+  display:block;overflow:visible;white-space:normal;height:auto;max-height:none;
+  -webkit-line-clamp:unset;text-align:center;line-height:1.2;overflow-wrap:anywhere
+}
+.type-category .subcategories:not(.with-image) li a{height:100%;min-height:110px;padding:10px}
+.type-category .subcategories:not(.with-image) li{width:50%;max-width:50%}
+@media(min-width:768px){
+  .type-category .subcategories:not(.with-image) li{width:33.3333%;max-width:210px}
+}
+:is(.type-category,.type-index) .products-block .product .p .p-in-in .name{
+  -webkit-line-clamp:unset;display:block;max-height:none;height:auto;white-space:normal;
+  overflow-wrap:anywhere
+}
