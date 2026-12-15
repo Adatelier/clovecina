@@ -99,12 +99,47 @@
     }
   }
   function bottom(){
-    const foot=$('#footer');if(!foot||$('.clv-links',foot))return;
-    foot.prepend(html('<nav class="clv-links" aria-label="Informacje"><a href="'+shop+'">Produkty</a><a href="'+about+'">Nasza historia</a><a href="'+blog+'">Blog</a><a href="/kontakt/">Kontakt</a></nav>'))
+    const foot=$('#footer');if(!foot||$('.footer-rows',foot))return;
+    const rows=html(`<div class="container footer-rows"><div class="row custom-footer elements-6">
+      <nav class="custom-footer__articles col-sm-6 col-lg-4" aria-label="Ważne linki">
+        <h3 class="pageElement__heading"><span>Ważne linki</span></h3>
+        <ul><li><a href="/nasza-historia/">Nasza historia</a></li><li><a href="/regulamin/">Regulamin sklepu</a></li><li><a href="/polityka-prywatnosci/">Polityka prywatności</a></li><li><a href="/regulamin/#reklamacja">Formularz reklamacyjny</a></li></ul>
+      </nav>
+      <div class="custom-footer__contact col-sm-6 col-lg-4">
+        <h3 class="pageElement__heading"><span>Kontakt</span></h3>
+        <div class="contact-box no-image"><ul><li><span class="mail"><a href="mailto:info@clovecinahra.sk">info@clovecinahra.sk</a></span></li>
+        <li><span class="tel"><a href="tel:+421907617851">+421 907 617 851</a></span></li><li><a href="/kontakt/">Napisz do nas</a></li></ul></div>
+      </div>
+      <div class="custom-footer__banner42 col-sm-6 col-lg-4"><div class="banner"><div class="banner-wrapper"><span>
+        <h4 class="footer-title"><strong>Przenieście swoje relacje na wyższy poziom</strong><br>Obserwujcie nas i słuchajcie</h4>
+        <div class="social-group"><div class="contact-box no-image"><ul>
+          <li class="social-icon-list"><a href="https://www.facebook.com/clovecinahra" target="_blank" rel="noopener noreferrer" class="social-icon facebook" aria-label="Facebook"><span>Facebook</span></a></li>
+          <li class="social-icon-list"><a href="https://www.instagram.com/clovecina_hra/" target="_blank" rel="noopener noreferrer" class="social-icon instagram" aria-label="Instagram"><span>Instagram</span></a></li>
+          <li class="social-icon-list"><a href="https://open.spotify.com/show/1UEwKRP8SVu0R7CBHP2vsi" target="_blank" rel="noopener noreferrer" class="social-icon spotify"><span>Atlas relacji</span></a></li>
+          <li class="social-icon-list"><a href="https://open.spotify.com/show/6bX2Wl64uFQGhyruODBj1E" target="_blank" rel="noopener noreferrer" class="social-icon spotify"><span>W poszukiwaniu człowieczeństwa</span></a></li>
+        </ul></div></div></span></div></div></div></div></div>`);
+    const settings=$('.js-cookies-settings',foot);
+    if(settings){const li=document.createElement('li');li.append(settings);$('.custom-footer__articles ul',rows).append(li)}
+    foot.prepend(rows)
+  }
+  function mobileFilters(){
+    const side=$('.type-category .sidebar-inner');
+    if(!side)return;
+    for (const [name,text] of [['filters','Filtruj produkty'],['categories','Kategorie']]){
+      const box=$('.box-'+name,side);
+      if(!box||box.previousElementSibling?.classList.contains('clv-side-toggle'))continue;
+      const button=html('<button type="button" class="clv-side-toggle" aria-expanded="false">'+text+'</button>');
+      if(!box.id)box.id='clv-side-'+name;
+      button.setAttribute('aria-controls',box.id);
+      button.addEventListener('click',()=>button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true')));
+      box.before(button)
+    }
   }
   function categories(){
     const block=$('.category__secondDescription .why-clovecina-section'),footer=$('#footer');
     if(block&&footer&&$('.clv-gift-benefits',block))footer.before(block);
+    mobileFilters();
+    document.addEventListener('ShoptetDOMPageContentLoaded',mobileFilters);
   }
   function run(){header();home();benefits();detail();categories();bottom()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()
