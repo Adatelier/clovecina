@@ -402,16 +402,16 @@
     }
   }
   // Keep the native card, price, availability and cart form from the same PL shop.
-  async function nativeGames(emptyCart){
-    const response=await fetch(emptyCart?shop:'/',{mode:'same-origin',redirect:'error',priority:'low'});
+  async function nativeGames(context){
+    const response=await fetch(context==='article'?'/':shop,{mode:'same-origin',redirect:'error',priority:'low'});
     if(!response.ok)return;
     const page=document.createElement('template');
     page.innerHTML=await response.text();
     const list=html('<div class="products products-block products-page"></div>');
-    const ids=emptyCart?[44,47,50,53]:[44,47,50,53,56,59,62,65];
-    if(emptyCart)list.classList.add('mjs-articles','clv-cart-games');
-    else list.classList.add('homepage-products-2','product-slider');
-    const selector=emptyCart?'#products > .product':'.products-wrapper .homepage-products-2 > .product';
+    const ids=context==='cart'?[44,47,50,53]:[44,47,50,53,56,59,62,65];
+    if(context==='cart')list.classList.add('mjs-articles','clv-cart-games');
+    if(context==='article')list.classList.add('homepage-products-2','product-slider');
+    const selector=context==='article'?'.products-wrapper .homepage-products-2 > .product':'#products > .product';
     const seen=new Set();
     for(const card of page.content.querySelectorAll(selector)){
       const id=Number($('.p[data-micro-product-id]',card)?.dataset.microProductId);
@@ -419,6 +419,11 @@
       if(!$('.price-final',card)?.textContent.includes('PLN'))continue;
       const form=$('form',card);
       if(form&&form.getAttribute('action')!=='/action/Cart/addCartItem/')continue;
+      if(context==='search'){
+        const link=$('a.name',card)?.getAttribute('href');
+        if(!link||!/^\/[a-z\d-]+\/$/.test(link)||$('a.image',card)?.getAttribute('href')!==link)continue;
+        if(!$('a.image img',card))continue;
+      }
       for(const pic of card.querySelectorAll('img[data-src]')){
         pic.loading='lazy';pic.src=pic.dataset.src;pic.removeAttribute('data-src');
       }
@@ -426,13 +431,73 @@
     }
     if(list.children.length)return list;
   }
+  // Only supplement an explicitly empty Shoptet result. Native hits always win.
+  // Reuse the live PL catalogue once per document. No customer data is cached.
+  let searchCatalogue;
+  const searchWords=text=>text.toLocaleLowerCase('pl').replace(/ł/g,'l')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z0-9]+/g)||[];
+  function matchGames(query,list){
+    const words=searchWords(query).filter(w=>!['dla','i','oraz','do','z','na'].includes(w));
+    if(!words.length)return [];
+    const labels={
+      44:'uniwersalna 2 uni2 przyjaciol',47:'par pary partnerow',50:'rodzice rodzicow dzieci dziecmi rodzina',
+      53:'nastolatek nastolatka nastolatkow nastolatki mlodziez'
+    };
+    const bundles={56:[44,47],59:[50,53],62:[44,47,50],65:[44,47,50,53]};
+    return [...list.children].filter(card=>{
+      const id=Number($('.p[data-micro-product-id]',card).dataset.microProductId);
+      const count=words.find((w,i)=>/^[2-4]$/.test(w)&&(/^(zestaw|zestawy)$/.test(words[i-1])||words[i+1]==='gier'));
+      if(count&&bundles[id]?.length!==Number(count))return false;
+      const content=(bundles[id]||[id]).map(i=>labels[i]).join(' ');
+      const name=$('a.name',card).textContent;
+      const tokens=searchWords([id,name,content,'gra gry karciane karty pytania rozmowy',bundles[id]?'zestaw zestawy':''].join(' '));
+      return words.every(w=>tokens.some(token=>/^\d+$/.test(w)?token===w:token.startsWith(w)));
+    });
+  }
+  async function searchWhenEmpty(hint){
+    const result=hint?$('#header .searchWhisperer.active'):$('.type-search main #products-found');
+    if(!result||$('.product,.searchWhisperer__product',result))return;
+    const empty=$(hint?'.searchWhisperer__content--empty':'[data-testid="searchMsg"]',result);
+    if(!empty)return;
+    const field=$('#header .js-search-input');
+    const query=(hint?field?.value:new URLSearchParams(location.search).get('string'))?.trim();
+    if(!query||query.length>120||query.length<(hint?3:2))return;
+    try{
+      searchCatalogue ||= nativeGames('search');
+      const list=await searchCatalogue;
+      if(!list||!empty.isConnected||!result.contains(empty))return;
+      if(hint&&(field.value.trim()!==query||!result.classList.contains('active')))return;
+      const matches=matchGames(query,list);
+      if(!matches.length)return;
+      if(!hint){
+        const grid=list.cloneNode(false);
+        grid.append(...matches.map(card=>card.cloneNode(true)));
+        empty.textContent='Znalezione produkty ('+matches.length+')';
+        empty.after(grid);
+        productLabels();
+        return;
+      }
+      const panel=html('<div class="searchWhisperer__products clv-hints"><ul class="searchWhisperer__products__list" aria-label="Produkty"></ul></div>');
+      for(const card of matches){
+        const row=html('<li class="searchWhisperer__products__listItem"><a class="searchWhisperer__product"><span class="searchWhisperer__product__name"></span><strong class="searchWhisperer__product__price"></strong></a></li>');
+        const link=$('a.name',card),image=$('a.image img',card).cloneNode(false);
+        image.className='searchWhisperer__product__image';image.alt='';image.removeAttribute('fetchpriority');
+        $('a',row).href=link.getAttribute('href');
+        $('a',row).prepend(image);
+        $('span',row).textContent=link.textContent.trim();
+        $('strong',row).textContent=$('.price-final',card).textContent.trim();
+        $('ul',panel).append(row);
+      }
+      empty.replaceWith(panel);
+    }catch{searchCatalogue=undefined} // Leave Shoptet and its search form usable on failure.
+  }
   const pendingCarts=new WeakSet();
   async function emptyCartGames(){
     const fallback=$('.cart-empty .row.empty-cart-boxes');
     if(!fallback||pendingCarts.has(fallback))return;
     pendingCarts.add(fallback);
     try{
-      const list=await nativeGames(true);
+      const list=await nativeGames('cart');
       if(!list||!fallback.isConnected||!fallback.closest('.cart-empty'))return;
       fallback.replaceWith(html('<h2>Wybierz coś dla siebie</h2>'),list);
       productLabels();
@@ -460,7 +525,7 @@
     // Load only public cards from this shop, once, near the end of the article.
     async function games(){
       try{
-        const list=await nativeGames(false);
+        const list=await nativeGames('article');
         if(!list||!footer.isConnected)return;
         $('.products-wrapper',section).append(list);
         ($('.clv-app-panel')||footer).before(section);productLabels();
@@ -474,6 +539,8 @@
   }
   function run(){
     header();home();benefits();detail();categories();bottom();productLabels();initStrips();videoGallery();blogCards();article();emptyCartGames();
+    searchWhenEmpty(false);
+    document.addEventListener('ShoptetDOMSearchResultsLoaded',()=>searchWhenEmpty(true));
     if($('.type-posts-listing'))document.addEventListener('ShoptetDOMPageContentLoaded',blogCards);
     if(location.pathname==='/koszyk/'){
       document.addEventListener('ShoptetDOMCartContentLoaded',emptyCartGames);
