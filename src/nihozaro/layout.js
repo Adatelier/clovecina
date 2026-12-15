@@ -135,11 +135,31 @@
       box.before(button)
     }
   }
+  function refreshCategory(){
+    const body=$('.type-category #content-wrapper>.content-wrapper-in');
+    if(!body)return;
+    const heading=$('.category-top h1.category-title',body);
+    if(heading){
+      const current=$('#content-wrapper>h1.category-title');
+      if(current)current.remove();
+      const name=document.createElement('span');
+      name.className='sr-only';name.textContent=heading.textContent.trim();
+      heading.replaceChildren(name,html('<span aria-hidden="true">Nasze gry wnoszą więcej <span class="txt-blue clv-changing"><span>uwagi</span><span>zaufania</span><span>bliskości</span><span>otwartości</span></span></span>'));
+      body.before(heading)
+    }
+    const block=$('.category__secondDescription .why-clovecina-section',body),footer=$('#footer');
+    if(block&&footer&&$('.clv-gift-benefits',block)){
+      const previous=$('.clv-category-benefits');
+      if(previous)previous.remove();
+      block.classList.add('clv-category-benefits');
+      footer.before(block);
+    }
+    mobileFilters()
+  }
   function categories(){
-    const block=$('.category__secondDescription .why-clovecina-section'),footer=$('#footer');
-    if(block&&footer&&$('.clv-gift-benefits',block))footer.before(block);
-    mobileFilters();
-    document.addEventListener('ShoptetDOMPageContentLoaded',mobileFilters);
+    if(!document.body.classList.contains('type-category'))return;
+    refreshCategory();
+    for(const ev of ['ShoptetDOMContentLoaded','ShoptetDOMPageContentLoaded'])document.addEventListener(ev,refreshCategory)
   }
   function run(){header();home();benefits();detail();categories();bottom()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()

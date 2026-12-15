@@ -88,6 +88,11 @@ body.type-product .basic-description .custom-add-to-cart button{border-radius:10
  #header .clv-present>a{font-size:13px!important}
 }
 .category__secondDescription .why-clovecina-section:has(.clv-gift-benefits){display:block}
+.type-category .category-content-wrapper{flex-wrap:nowrap;min-width:0}
+.type-category .category-content-wrapper>:is(.category__secondDescription,.listingControls,#filters-wrapper){min-width:0;max-width:100%}
+.type-category .category-content-wrapper .why-clovecina-section:has(.clv-gift-benefits){width:100%;margin-inline:0;left:auto}
+.type-category #content-wrapper>h1.category-title{overflow:visible;text-wrap:balance}
+.type-category #content-wrapper>h1.category-title .clv-changing{white-space:nowrap}
 #content .category-content-wrapper:has(.category-perex>#clv-prezenty-film){display:flex;flex-direction:column}
 #content .category-perex:has(>#clv-prezenty-film){order:-1;height:auto!important;min-height:min(591px,calc((100vw - 24px)*1.778 + 22px))!important;overflow:visible!important}
 .clv-gift-thumb-row{flex-wrap:wrap}
