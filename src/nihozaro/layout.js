@@ -15,24 +15,26 @@
     if(products)products.textContent='Produkty';
     $('.nav-manufacturers',menu)?.remove();
     const terms=$('.menu-item-39',menu);if(terms)terms.remove();
-    const gift=link(best,'Święta i prezenty','clv-present');
+    const gift=$('.menu-item-716',menu)||link('/swieta-i-prezenty/','Święta i prezenty');
+    gift.classList.add('clv-present');
     menu.prepend(gift);
     const more=[link(pair+'#clv-parova-hodnotenia','Opinie','clv-ratings'),link(blog,'Blog','clv-blog')];
     const right=html('<nav class="visible navigation-right clv-navigation-right" aria-label="Opinie i blog"><div class="navigation-in menu"><ul class="menu-level-1" role="menubar"></ul></div></nav>');
     const help=html('<a id="nvxt-header-contact" class="nvxt-contact-box" href="tel:+421907617851">'+contact+'</a>');
     const left=html('<div class="navigation-block"></div>');
     const screen=matchMedia('(min-width: 768px)');
-    const loginHome=login?.parentElement,loginNext=login?.nextSibling;
     if(cart&&!cart.closest('.click-cart')){const group=html('<div class="click-cart"></div>');cart.before(group);group.append(cart)}
     function arrange(){
       if(screen.matches){
         top.prepend(left);left.append(btm);
         if(login)buttons.prepend(login);
         if(search){buttons.prepend(search);const input=$('input[type="search"],input[type="text"]',search);if(input)input.placeholder='Szukaj'}
+        more.forEach(el=>el.classList.add('splitted'));
         $('ul',right).append(...more);buttons.prepend(help,right)
       }else{
         top.parentElement.after(btm);left.remove();
-        if(loginHome&&login)loginHome.insertBefore(login,loginNext?.parentElement===loginHome?loginNext:null);
+        if(login)buttons.prepend(login);
+        more.forEach(el=>el.classList.remove('splitted'));
         if(search)top.insertBefore(search,buttons);
         menu.append(...more);right.remove();help.remove()
       }
@@ -48,7 +50,7 @@
     column.prepend(left);
     const inner=$('.carousel-inner',slide);inner.style.removeProperty('min-height');
     const names=['Rozmowy przy choince','Daniela i Alexandra z grami Nihozaro','Nihozaro z przyjaciółmi','Nihozaro dla par','Nihozaro Rodzice i dzieci'];
-    const targets=[best,about,uni,pair,kids];
+    const targets=['/swieta-i-prezenty/',about,uni,pair,kids];
     inner.replaceChildren(...names.map((label,i)=>html('<div class="item'+(i?'':' active')+'"><a class="clv-slide" href="'+targets[i]+'"><img alt="'+label+'" src="'+img(i+1)+'" width="1000" height="913" '+(i?'loading="lazy"':'loading="eager" fetchpriority="high"')+'>'+(i?'':'<span class="clv-xmas">Rozmawiajmy w ŚWIĘTA<br>Prezenty dla każdego</span>')+'</a></div>')));
     $('.carousel-indicators',slide)?.remove();
     const mags=$('.next-to-carousel-banners');
