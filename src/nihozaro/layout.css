@@ -13,6 +13,8 @@
 .clv-xmas{position:absolute;left:38%;top:39%;background:#52482f;color:white;font:500 2.85cqw/1.35 GTSuperText-Medium,Georgia,serif;text-align:center;padding:1.75% 3%;border-radius:100px;white-space:nowrap;box-shadow:0 3px 4px #0001}
 .clv-publications{overflow:hidden}
 .clv-publications .swiper-wrapper{display:flex;width:max-content;animation:clv-magazines 40s linear infinite}
+.clv-publications:hover .swiper-wrapper{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.clv-publications{overflow-x:auto}.clv-publications [aria-hidden=true]{display:none}}
 .clv-publications .swiper-slide{flex:0 0 100px;width:100px}
 .clv-changing{display:inline-grid;vertical-align:baseline}
 .clv-changing span{grid-area:1/1;opacity:0;animation:clv-words 12s infinite}

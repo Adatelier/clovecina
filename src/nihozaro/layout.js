@@ -5,7 +5,7 @@
   const img=n=>cdn+'home-'+String(n).padStart(2,'0')+'.webp';
   const $=(query,root=document)=>root.querySelector(query);
   function html(markup){const t=document.createElement('template');t.innerHTML=markup.trim();return t.content.firstElementChild}
-  const about='/nasza-historia/', shop='/gry-karciane/', blog='/blog/', pair='/nihozaro-dla-par/',uni='/nihozaro-uniwersalna-2/', kids='/nihozaro-rodzice-i-dzieci/',best='/zestaw-4-gier-nihozaro---bestsellery/';
+  const about='/nasza-historia/', shop='/gry-karciane/', blog='/blog/';
   const contact='<img class="nvxt-contact-photo" src="https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/documents/upload/adatelier/kontakt.webp" alt="" width="46" height="46" decoding="async"><span class="nvxt-contact-text"><span class="nvxt-contact-label">Chętnie doradzimy</span><span class="nvxt-contact-phone">+421 907 617 851</span></span>';
   function header(){
     const top=$('#header .header-top-wrapper'),btm=$('#header .header-bottom'),buttons=$('#header .navigation-buttons'),menu=$('#navigation .menu-level-1'),search=$('#header .search'),login=$('.top-nav-button-login'),cart=$('#header .cart-count');
@@ -49,16 +49,21 @@
     const left=html('<div class="tabs-content carousel-content carousel"><div class="carousel-left-panel"><picture class="carousel-hero-picture"><source media="(min-width: 768px)" srcset="'+img(0)+'"><img class="carousel-image" fetchpriority="high" src="'+img(0)+'" width="1000" height="912" alt="Nihozaro Uniwersalna 2"></picture><span class="extended-banner-texts"><span class="extended-banner-title">Gry karciane do rozmów</span><span class="extended-banner-text"><strong>Dajmy sobie więcej<br></strong>uwagi, szczerości i bliskości</span><a href="'+shop+'"><span class="extended-banner-link">Poznaj nasze gry</span></a></span></div><div class="carousel-right-panel"></div></div>');
     column.prepend(left);
     $('.carousel-left-panel',left).prepend(html('<span class="carousel-image carousel-image-label clv-hero-label"><b>Nr 1</b>Najlepiej sprzedająca się<br>gra do rozmów na Słowacji</span>'));
-    const inner=$('.carousel-inner',slide);inner.style.removeProperty('min-height');
-    const names=['Rozmowy przy choince','Daniela i Alexandra z grami Nihozaro','Nihozaro z przyjaciółmi','Nihozaro dla par','Nihozaro Rodzice i dzieci'];
-    const targets=['/swieta-i-prezenty/',about,uni,pair,kids];
-    inner.replaceChildren(...names.map((label,i)=>html('<div class="item'+(i?'':' active')+'"><a class="clv-slide" href="'+targets[i]+'"><img alt="'+label+'" src="'+img(i+1)+'" width="1000" height="913" '+(i?'loading="lazy"':'loading="eager" fetchpriority="high"')+'>'+(i?'':'<span class="clv-xmas">Rozmawiajmy w ŚWIĘTA<br>Prezenty dla każdego</span>')+'</a></div>')));
-    $('.carousel-indicators',slide)?.remove();
-    const mags=$('.next-to-carousel-banners');
-    if(mags){
-      const logos=['Forbes','Markíza','Startitup','EMMA','Interez','Akčné ženy','Rádio Expres'];
-      const row=logos.map((name,i)=>'<div class="swiper-slide"><div class="magazine-item"><img src="'+img(i+6)+'" alt="'+name+'" loading="lazy"></div></div>').join('');
-      mags.replaceChildren(html('<div class="banner-wrapper"><span><div class="magazine-group"><div class="magazine-title">Znacie nas z</div><div class="js-slider-group magazine-list"><div class="swiper-container clv-publications"><div class="swiper-wrapper">'+row+row+row+'</div></div></div></div></span></div>'))
+    // Keep the native Shoptet links, image loading, order and carousel controls.
+    for (const link of slide.querySelectorAll('.carousel-inner .item > a')) {
+      link.classList.add('clv-slide');
+      if(link.pathname==='/swieta-i-prezenty/'&&!$('.clv-xmas',link)){
+        link.append(html('<span class="clv-xmas">Rozmawiajmy w ŚWIĘTA<br>Prezenty dla każdego</span>'));
+      }
+    }
+    const logos=$('.next-to-carousel-banners .clv-publications .swiper-wrapper');
+    if(logos && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const originals=Array.from(logos.children);
+      for (let i=0;i<2;i++) for(const logo of originals){
+        const copy=logo.cloneNode(true);
+        copy.setAttribute('aria-hidden','true');
+        logos.append(copy);
+      }
     }
     const group=$('.homepage-products-heading-2');
     if(group)group.innerHTML='<span>Nasze gry wnoszą więcej</span> <span class="txt-blue clv-changing"><span>uwagi</span><span>zaufania</span><span>bliskości</span><span>otwartości</span></span>';
