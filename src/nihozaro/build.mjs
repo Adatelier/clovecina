@@ -12,10 +12,10 @@ const main=await get('clv-all.js','main'),after=await get('clv-body-after.js','a
 const video=main.slice(main.indexOf('var turskyYoutubeVideosEnabled'),main.indexOf('var lightGallery;'));
 const extras=after.slice(after.indexOf('/* Universal product description rendering'));
 if(!video.includes('function fixYoutubeVideos()')||!extras.includes('function initUni2IconPagination()'))throw Error('Missing source');
-let js=local('layout.js')+'\n;'+local('storefront.js')+'\n;'+local('offers.js')+'\n;(()=>{if(location.hostname!=="833310.myshoptet.com")return;\n'+video+'\n'+extras+'\n})();';
+let js=local('layout.js')+'\n;'+local('app-panel.js')+'\n;'+local('storefront.js')+'\n;'+local('offers.js')+'\n;(()=>{if(location.hostname!=="833310.myshoptet.com")return;\n'+video+'\n'+extras+'\n})();';
 for(const [a,b] of Object.entries({'Prehrať video':'Odtwórz film','Načítava sa video…':'Wczytywanie filmu…','Video sa nenačítalo. Skúsiť znova':'Nie udało się wczytać filmu. Spróbuj ponownie','Video nie je dostupné. Skúsiť znova':'Film jest niedostępny. Spróbuj ponownie','Posúvanie kariet':'Przewijanie kart','Predchádzajúce karty':'Poprzednie karty','Ďalšie karty':'Następne karty','Zobraziť skupinu kariet':'Pokaż grupę kart'}))js=js.replaceAll(a,b);
 if(/expressCheckout|fbq\(|gtag\(|ttq\./i.test(js))throw Error('Unwanted integration');
 new Script(js);
 write(new URL('../dist/storefront.js',import.meta.url),js);
-write(new URL('../dist/storefront.css',import.meta.url),local('storefront.css')+'\n'+local('layout.css')+'\n'+local('offers.css'));
+write(new URL('../dist/storefront.css',import.meta.url),local('storefront.css')+'\n'+local('layout.css')+'\n'+local('offers.css')+'\n'+local('app-panel.css'));
 

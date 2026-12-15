@@ -463,7 +463,7 @@
         const list=await nativeGames(false);
         if(!list||!footer.isConnected)return;
         $('.products-wrapper',section).append(list);
-        footer.before(section);productLabels();
+        ($('.clv-app-panel')||footer).before(section);productLabels();
       }catch{ /* Article and navigation remain usable if the shop is unavailable. */ }
     }
     if(!('IntersectionObserver' in window)){games();return}

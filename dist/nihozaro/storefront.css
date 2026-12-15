@@ -349,3 +349,28 @@ body:has(.clv-films[open]){overflow:hidden}
 .cart-inner>.clv-offer-panel{margin-bottom:20px}
 @media(min-width:480px){.clv-offer-panel{padding:0 24px}.clv-offer-panel .clv-offer-item{padding:10px;min-height:100px;gap:18px}.clv-offer-panel .clv-offer-link{gap:10px}.clv-offer-prices{column-gap:12px}}
 @media(min-width:1200px){.p-data-wrapper .clv-offer-link{max-width:370px}.p-data-wrapper .clv-offer-add{margin-left:auto}}
+
+.clv-phone-art{position:relative;width:100%;margin:0 auto;line-height:0;max-width:562px}
+.clv-phone-art svg{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;overflow:hidden;font-family:Arial,sans-serif}
+.clv-app-panel .clv-phone-art svg{font-family:GTSuperText-Medium,Georgia,serif}
+.clv-phone-art img,.clv-app-panel .clv-phone-art img{display:block;width:100%;height:auto;margin:0}
+.clv-app-panel .clv-phone-art{margin-top:-120px}
+.clv-app-panel .application__text{padding:0;background:none;border:none;cursor:pointer;margin-inline:auto}
+.clv-app-panel :is(button,a):focus-visible{outline:2px solid #252729;outline-offset:3px}
+.clv-app-panel .application-btn{white-space:nowrap;justify-content:center}
+.clv-app-panel .application__title{font-weight:400;letter-spacing:normal}
+.clv-films.clv-app-gallery{width:min(94vw,562px,calc((100dvh - 140px)*.562));min-width:min(94vw,294px);max-height:96dvh}
+.clv-app-gallery .clv-film-controls{justify-content:space-between;text-align:center;padding:5px;font:13px/1.35 Arial,sans-serif}
+.clv-app-screen{background:white}
+@media(max-width:374px){
+  .clv-app-panel .application-btn{font-size:13px;padding:0 6px}
+  .clv-app-panel .application-btn__icon{margin-right:6px}
+  .clv-app-panel .application__item{font-size:15px}
+}
+@media(min-width:992px){
+  .clv-app-panel .clv-phone-art{margin:10px auto -120px}
+  .clv-app-panel .application__text{margin-inline:0}
+}
+@media(min-width:1200px){.clv-app-panel .clv-phone-art{margin-top:-80px}}
+.clv-app-break{display:none}
+@media(min-width:1200px) and (max-width:1439px){.clv-app-break{display:block}}
