@@ -1,0 +1,57 @@
+/* Same GT Super and icon files via the public Shoptet CDN with cross-origin font support */
+@font-face{font-family:GTSuperText-Regular;src:url('https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/documents/public/webfonts/gtsuper/GTSuperText-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:GTSuperText-Medium;src:url('https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/documents/public/webfonts/gtsuper/GTSuperText-Medium.woff2') format('woff2');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:GTSuperText-Bold;src:url('https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/documents/public/webfonts/gtsuper/GTSuperText-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:clovecina;src:url('https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/documents/public/iconfonts/icomoon.woff?82riwm') format('woff');font-weight:400;font-style:normal;font-display:swap}
+:root{--color-primary:#fbdf52;--color-primary-hover:#fde97b;--color-secondary:#fbdf52;--color-secondary-hover:#fde97b}
+.clv-present>a{border:2px solid #fbdf52;border-radius:22px}
+.clv-present>a b:before{content:'🎄';margin-right:4px}
+#header .clv-present>a b{font-weight:bold}
+.clv-slide{display:block;position:relative;container-type:inline-size}
+.clv-slide>img{display:block;width:100%;height:auto;aspect-ratio:1000/913;object-fit:cover}
+#carousel .carousel-inner{min-height:0!important;aspect-ratio:1000/913}
+.clv-xmas{position:absolute;left:38%;top:39%;background:#52482f;color:white;font:500 2.85cqw/1.35 GTSuperText-Medium,Georgia,serif;text-align:center;padding:1.75% 3%;border-radius:100px;white-space:nowrap;box-shadow:0 3px 4px #0001}
+.clv-publications{overflow:hidden}
+.clv-publications .swiper-wrapper{display:flex;width:max-content;animation:clv-magazines 40s linear infinite}
+.clv-publications .swiper-slide{flex:0 0 100px;width:100px}
+.clv-changing{display:inline-grid;vertical-align:baseline}
+.clv-changing span{grid-area:1/1;opacity:0;animation:clv-words 12s infinite}
+.clv-changing span:nth-child(2){animation-delay:3s}.clv-changing span:nth-child(3){animation-delay:6s}.clv-changing span:nth-child(4){animation-delay:9s}
+@keyframes clv-magazines{to{transform:translateX(-33.333333%)}}
+@keyframes clv-words{0%,24%,100%{opacity:0;transform:rotateX(90deg)}3%,21%{opacity:1;transform:rotateX(0)}}
+@media(prefers-reduced-motion:reduce){.clv-publications .swiper-wrapper,.clv-changing span{animation:none}.clv-changing span:first-child{opacity:1}}
+.benefitBanner .benefitBanner__img{object-fit:contain}
+.hp-why-us-section .js-slider-why-us .swiper-slide a>img{object-fit:cover}
+body.type-product :is(.basic-description,.p-short-description){font-size:14pt!important}
+body.type-product .p-short-description.full-text{display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;height:auto!important;max-height:none!important}
+body.type-product .p-to-cart-block{flex-direction:column;align-items:flex-start!important;justify-content:flex-start;gap:10px}
+body.type-product .p-to-cart-block .add-to-cart{margin:0!important}
+body.type-product .p-to-cart-block .add-to-cart-button{width:100%!important;flex:0 0 52px!important;max-width:none!important;margin:0!important;border-radius:10px}
+body .btn.btn-conversion,body .btn.btn-conversion:focus{background-color:#fbdf52!important;border-color:#fbdf52!important;color:#111!important}
+body .btn.btn-conversion:hover{background-color:#f6d63c!important;border-color:#f6d63c!important}
+body.type-product .basic-description .custom-add-to-cart button{border-radius:10px;font-family:GTSuperText-Bold,Georgia,serif}
+.clv-product-contact{display:flex;align-items:center;gap:10px;padding:12px 16px;margin-top:18px;border-radius:14px;background:#faf3e4;border:1px solid #e6decb;color:#1f1f1f;text-decoration:none}
+.clv-product-contact img{width:46px;height:46px;object-fit:cover;border-radius:50%}
+.clv-product-contact strong{font:700 16px/1.2 GTSuperText-Bold,Georgia,serif}
+.clv-product-contact span{font-size:13px;border:1px solid #ded9ce;border-radius:99px;background:white;padding:7px 10px;margin-left:auto;white-space:nowrap}
+#footer .clv-links{display:flex;gap:16px 32px;padding:32px 16px;justify-content:center;flex-wrap:wrap;font-size:15px;text-transform:uppercase}
+#footer .clv-links a{color:inherit;text-decoration:none}
+#footer .clv-links a:hover{text-decoration:underline}
+@media(max-width:767px){
+ .clv-product-contact{padding:10px;gap:7px}.clv-product-contact strong{font-size:14px}.clv-product-contact img{width:34px;height:34px}.clv-product-contact span{font-size:12px;padding:5px 7px}
+ #header .click-cart{display:contents}
+ .carousel-left-panel .extended-banner-texts{max-width:100%}
+}
+@media(min-width:768px){
+ #header .header-top .navigation-block .header-bottom{display:block!important}
+ #header .clv-navigation-right{display:block!important}
+ #header .clv-navigation-right .menu-level-1{display:flex;align-items:center;padding:0;gap:18px;list-style:none;margin:0}
+ #header .clv-navigation-right .menu-level-1>li>a{color:#1f1f1f;text-decoration:none;white-space:nowrap;font:400 16px/1.3 GTSuperText-Regular,Georgia,serif}
+ #header .clv-navigation-right .menu-level-1>li>a b{font-weight:400}
+ #header .clv-present>a{padding:5px 8px!important;line-height:1.25!important;height:auto!important}
+ .clv-publications .swiper-slide{width:105px;flex-basis:105px}
+ body.type-product .p-to-cart-block .add-to-cart-button{width:calc(50% - 10px)!important;min-width:220px}
+ .clv-product-contact strong{font-size:18px}
+}
+@media(min-width:768px) and (max-width:1099px){#header .clv-navigation-right .menu-level-1{gap:8px}#header .clv-navigation-right .menu-level-1>li>a,#header #navigation .menu-level-1>li>a{font-size:14px!important}}
+
