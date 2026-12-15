@@ -100,16 +100,20 @@ body.type-product .basic-description .custom-add-to-cart button{border-radius:10
     Its old trigger would otherwise cover the cart's tap target. */
  #header:has(.clv-menu-tools .search) .navigation-buttons>a[data-target="search"]{display:none}
  #header .navigation-buttons>.top-nav-button-register{display:flex;position:absolute;top:10px;right:70px;margin:0;padding:0;width:40px;height:40px;align-items:center;justify-content:center}
- #header .clv-menu-tools{position:relative;align-items:center}
+ #header #navigation:has(.clv-menu-tools){top:60px}
+ #header .clv-menu-tools{position:relative;align-items:center;padding-top:6px}
  #header .clv-menu-tools .top-nav-button-login{padding:0;flex:none}
+ #header #navigation .clv-menu-tools .top-nav-button-login:before{display:block}
  #header .clv-menu-tools .search{display:block;position:static;flex:1;min-width:0;margin-right:15px}
- #header .clv-menu-tools .search form{position:static;width:100%;margin:0}
- #header .clv-menu-tools fieldset{position:relative;margin:0;padding:0}
- #header .clv-menu-tools .search input{padding-left:42px;width:100%}
+ #header .clv-menu-tools .search form{position:relative;width:100%;margin:0}
+ #header #navigation .clv-menu-tools .search .search-input-icon{left:20px}
+ #header #navigation .clv-menu-tools .search input{padding-left:42px;width:100%}
  #header .clv-menu-tools .searchWhisperer.active{top:100%;left:0;right:0;width:100%;margin:0;background:#fff}
- #header #navigation .clv-menu-tools .clv-hints .searchWhisperer__product{padding:8px 0;gap:8px;font-size:14px;grid-template-columns:46px minmax(0,1fr) auto}
+ #header #navigation .clv-menu-tools .clv-hints .searchWhisperer__product{display:grid;padding:8px 0;gap:8px;font-size:14px;grid-template-columns:46px minmax(0,1fr) auto}
  #header #navigation .clv-menu-tools .clv-hints .searchWhisperer__product__name{overflow-wrap:anywhere;white-space:normal}
- #header #navigation .clv-mobile-app .top-navigation-tools__icon{width:44px;height:44px}
+ #header #navigation .clv-mobile-app>div{justify-content:center;gap:10px 24px}
+ #header #navigation .clv-mobile-app .top-navigation-tools__icon{margin:0;width:auto;min-width:44px;height:44px;white-space:nowrap}
+ #header #navigation .clv-mobile-app :is(.top-navigation-tools__text,.top-navigation-tools__icon span),#header #navigation .clv-mobile-app .top-navigation-tools__icon:before{color:#1f1f1f}
  .carousel-left-panel .extended-banner-texts{max-width:100%;padding-inline:12px}
  .carousel-left-panel .extended-banner-texts .extended-banner-text{font-size:clamp(23px,7vw,34px);line-height:1.13;text-wrap:balance;text-shadow:0 1px 5px #0007}
  .clv-xmas{top:5%;left:5%;font-size:clamp(10px,3.1cqw,15px)}
@@ -340,6 +344,8 @@ body.id-716 #content .clv-gift-categories .text{
 body:has(.clv-films[open]){overflow:hidden}
 @media(max-height:430px){.clv-film-top,.clv-film-controls{padding:1px 6px}}
 /* Shoptet reserves the dropdown for the native empty message on this template. */
+.type-search #content>h2 .highlight{color:inherit;background:linear-gradient(transparent 65%,#fbdf52 65%);overflow-wrap:anywhere}
+.type-search #content>h2{overflow-wrap:anywhere}
 #header .searchWhisperer.active:has(.clv-hints,.searchWhisperer__content--empty){
   max-height:calc(100vh - 148px);max-height:calc(100dvh - 148px);overflow-y:auto;
   padding:12px 16px;box-shadow:0 6px 12px #23170512
