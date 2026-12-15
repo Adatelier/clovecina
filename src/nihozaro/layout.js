@@ -6,6 +6,7 @@
   const $=(query,root=document)=>root.querySelector(query);
   function html(markup){const t=document.createElement('template');t.innerHTML=markup.trim();return t.content.firstElementChild}
   const about='/nasza-historia/', shop='/gry-karciane/', blog='/blog/';
+  const gamesTitle='<span>Nasze gry wnoszą więcej</span> <span class="txt-blue clv-changing"><span>uwagi</span><span>zaufania</span><span>bliskości</span><span>otwartości</span></span>';
   const contact='<img class="nvxt-contact-photo" src="https://cdn.myshoptet.com/usr/www.clovecinahra.sk/user/documents/upload/adatelier/kontakt.webp" alt="" width="46" height="46" decoding="async"><span class="nvxt-contact-text"><span class="nvxt-contact-label">Chętnie doradzimy</span><span class="nvxt-contact-phone">+421 907 617 851</span></span>';
   function header(){
     const top=$('#header .header-top-wrapper'),btm=$('#header .header-bottom'),buttons=$('#header .navigation-buttons'),menu=$('#navigation .menu-level-1'),search=$('#header .search'),login=$('.top-nav-button-login'),cart=$('#header .cart-count');
@@ -66,7 +67,7 @@
       }
     }
     const group=$('.homepage-products-heading-2');
-    if(group)group.innerHTML='<span>Nasze gry wnoszą więcej</span> <span class="txt-blue clv-changing"><span>uwagi</span><span>zaufania</span><span>bliskości</span><span>otwartości</span></span>';
+    if(group)group.innerHTML=gamesTitle;
     const heading=$('.welcome-wrapper>h1,.welcome-wrapper>.h1,.welcome-wrapper>h2,.welcome-wrapper .welcome>.h1');
     if(heading&&heading.innerText.trim()==='Gry karciane do rozmów')heading.classList.add('sr-only');
     const products=$('.in-index .products-wrapper');
@@ -385,8 +386,73 @@
       })
     });
   }
+  function blogCards(){
+    for (const card of document.querySelectorAll('.type-posts-listing #newsWrapper .news-item')){
+      const link=$('h2 a',card);
+      if(!link||link.origin!==location.origin||!link.pathname.startsWith(blog)||$('.text',card))continue;
+      const text=html('<div class="text"></div>');
+      const more=html('<a class="read-article">Przeczytaj artykuł</a>');
+      more.href=link.href;
+      more.setAttribute('aria-label','Przeczytaj artykuł „'+link.textContent.trim()+'”');
+      const intro=$('.description',card);
+      // Shoptet removes the line break between adjacent sentences in a preview.
+      if(intro&&!intro.children.length)intro.textContent=intro.textContent.replace(/([.!?])(?=[A-ZĄĆĘŁŃÓŚŹŻ])/g,'$1 ');
+      text.append(...card.querySelectorAll(':scope > h2,:scope > time,:scope > .description'),more);
+      card.append(text);
+    }
+  }
+  function article(){
+    const detail=$('.type-post .news-item-detail'), title=detail&&$('header h1',detail);
+    if(!title||!location.pathname.startsWith(blog)||$('.btn-link--blog',detail))return;
+    title.before(html('<div class="text-center txt-c margin-bottom-2"><a href="'+blog+'" class="btn-link btn-link--blog">Wróć do wszystkich artykułów</a></div>'));
+    const image=$('span[itemprop="image"] meta[itemprop="url"]',detail)?.content;
+    if(image){
+      const url=new URL(image,location.origin);
+      if(url.origin===location.origin&&url.pathname.startsWith('/user/articles/images/')){
+        const holder=html('<div class="blog-headline"><img alt="" class="img-responsive img--responsive news-image-main" width="1000" height="667" fetchpriority="high"></div>');
+        const photo=$('img',holder);
+        if(url.pathname.endsWith('/nhpl-blog-5.jpg'))photo.height=781;
+        photo.src='https://cdn.myshoptet.com/usr/'+location.hostname+url.pathname+url.search;
+        title.after(holder);
+      }
+    }
+    const section=html('<section class="blog-top-products clv-blog-games" aria-label="Gry Nihozaro"><div class="container"><h2 class="homepage-group-title homepage-products-heading-2 h4">'+gamesTitle+'</h2><div class="products-wrapper"></div></div></section>');
+    const footer=$('#footer');
+    if(!footer)return;
+    // Load only public cards from this shop, once, near the end of the article.
+    async function games(){
+      try{
+        const response=await fetch('/',{mode:'same-origin',redirect:'error',priority:'low'});
+        if(!response.ok)return;
+        const page=document.createElement('template');
+        page.innerHTML=await response.text();
+        const list=html('<div class="products products-block products-page"></div>');
+        for(const card of page.content.querySelectorAll('.products-wrapper .homepage-products-2 > .product')){
+          const id=Number($('.p[data-micro-product-id]',card)?.dataset.microProductId);
+          if(![44,47,50,53,56,59,62,65].includes(id)||$('script,iframe,object,embed',card))continue;
+          if(!$('.price-final',card)?.textContent.includes('PLN'))continue;
+          const form=$('form',card);
+          if(form&&form.getAttribute('action')!=='/action/Cart/addCartItem/')continue;
+          card.classList.remove('inactive','active');
+          for(const pic of card.querySelectorAll('img[data-src]')){
+            pic.loading='lazy';pic.src=pic.dataset.src;pic.removeAttribute('data-src');
+          }
+          list.append(card);
+        }
+        if(!list.children.length)return;
+        $('.products-wrapper',section).append(list);
+        footer.before(section);productLabels();
+      }catch{ /* Article and navigation remain usable if the shop is unavailable. */ }
+    }
+    if(!('IntersectionObserver' in window)){games();return}
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();games()}
+    },{rootMargin:'900px 0px'});
+    observer.observe(footer);
+  }
   function run(){
-    header();home();benefits();detail();categories();bottom();productLabels();initStrips();videoGallery();
+    header();home();benefits();detail();categories();bottom();productLabels();initStrips();videoGallery();blogCards();article();
+    if($('.type-posts-listing'))document.addEventListener('ShoptetDOMPageContentLoaded',blogCards);
     for(const ev of ['ShoptetDOMContentLoaded','ShoptetDOMPageContentLoaded'])document.addEventListener(ev,productLabels)
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()
