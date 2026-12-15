@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   if(location.hostname!=='833310.myshoptet.com')return;
-  const cdn='https://cdn.jsdelivr.net/gh/Adatelier/clovecina@c100e32fed7d222fe94522a0269aa4969d4b8a58/dist/nihozaro/media/';
+  const cdn='https://cdn.jsdelivr.net/gh/Adatelier/clovecina@d5a6958da1a38aca3c819d9ed600b4b8c660105d/dist/nihozaro/media/';
   const img=n=>cdn+'home-'+String(n).padStart(2,'0')+'.webp';
   const $=(query,root=document)=>root.querySelector(query);
   function html(markup){const t=document.createElement('template');t.innerHTML=markup.trim();return t.content.firstElementChild}
@@ -102,6 +102,10 @@
     const foot=$('#footer');if(!foot||$('.clv-links',foot))return;
     foot.prepend(html('<nav class="clv-links" aria-label="Informacje"><a href="'+shop+'">Produkty</a><a href="'+about+'">Nasza historia</a><a href="'+blog+'">Blog</a><a href="/kontakt/">Kontakt</a></nav>'))
   }
-  function run(){header();home();benefits();detail();bottom()}
+  function categories(){
+    const block=$('.category__secondDescription .why-clovecina-section'),footer=$('#footer');
+    if(block&&footer&&$('.clv-gift-benefits',block))footer.before(block);
+  }
+  function run(){header();home();benefits();detail();categories();bottom()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()
 })();

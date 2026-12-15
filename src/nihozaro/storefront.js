@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   if(location.hostname !== '833310.myshoptet.com') return;
-  const media='https://cdn.jsdelivr.net/gh/Adatelier/clovecina@e8695fc423fd92dbc25c1e83cfdb600332543282/dist/nihozaro/media/';
+  const media='https://cdn.jsdelivr.net/gh/Adatelier/clovecina@d5a6958da1a38aca3c819d9ed600b4b8c660105d/dist/nihozaro/media/';
   const covers={'nihozaro-uniwersalna-2':44,'nihozaro-dla-par':47,'nihozaro-rodzice-i-dzieci':50,'nihozaro-nastolatek':53};
   const getId=url=>covers[new URL(url,location.href).pathname.split('/').filter(Boolean).pop()];
   function setImage(img,url,alt,w,h){

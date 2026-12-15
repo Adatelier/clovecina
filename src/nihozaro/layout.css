@@ -60,3 +60,35 @@ body.type-product .basic-description .custom-add-to-cart button{border-radius:10
 }
 @media(min-width:768px) and (max-width:1099px){#header .clv-navigation-right .menu-level-1{gap:8px}#header .clv-navigation-right .menu-level-1>li>a,#header #navigation .menu-level-1>li>a{font-size:14px!important}}
 
+@media(min-width:768px){
+ #header .clv-navigation-right{flex:0 0 auto!important;width:auto!important;align-self:center}
+ #header .clv-navigation-right .menu-level-1{flex-wrap:nowrap!important;width:max-content!important;justify-content:center;gap:12px}
+ #header .clv-navigation-right .menu-level-1>li{width:auto!important;height:auto!important;flex:0 0 auto;list-style:none}
+ #header .clv-navigation-right .menu-level-1>li>a{display:flex!important;align-items:center;height:44px!important;margin:0!important;padding:0 4px!important;line-height:1.2!important}
+ #header .clv-navigation-right .menu-level-1>li>a:hover{text-decoration:underline}
+ #header .clv-navigation-right .menu-level-1>li>a:before,#header .clv-navigation-right .menu-level-1>li>a:after{content:none!important}
+ .sidebar .sidebar-inner{display:flex;flex-direction:column}
+ .sidebar .box-filters{order:-1}
+}
+@media(min-width:768px) and (max-width:1180px){
+ #header .clv-navigation-right .menu-level-1{gap:4px}
+ #header .clv-navigation-right .menu-level-1>li>a{padding:0 2px!important}
+ #header .clv-present>a{font-size:13px!important}
+}
+.category__secondDescription .why-clovecina-section:has(.clv-gift-benefits){display:block}
+#content .category-content-wrapper:has(.category-perex>#clv-prezenty-film){display:flex;flex-direction:column}
+#content .category-perex:has(>#clv-prezenty-film){order:-1;height:auto!important;min-height:min(591px,calc((100vw - 24px)*1.778 + 22px))!important;overflow:visible!important}
+.clv-gift-thumb-row{flex-wrap:wrap}
+.clv-gift-thumb-row>p{min-width:0;flex:1 1 165px}
+#vsetky-poradna .clv-gift-thumb-row>div[style*="flex-wrap"]>img{width:min(176px,47%)!important}
+#vsetky-poradna .clv-gift-thumb-row>div[style*="flex-wrap"]:has(>img:only-child)>img{width:min(100%,240px)!important}
+#vsetky-poradna .clv-gift-thumb-row>div:not([style*="flex-wrap"]){max-width:220px}
+.clv-gift-benefits{--clv-cols:1;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#d1b348 #f5f0e2}
+.clv-gift-benefits .swiper-wrapper{display:flex;gap:30px;width:auto;padding-bottom:14px}
+.clv-gift-benefits .swiper-slide{flex:0 0 calc((100% + 30px)/var(--clv-cols) - 30px);height:auto;scroll-snap-align:start}
+.why-clovecina-content .js-slider-group:has(.clv-gift-benefits){left:auto;max-width:100%;margin-inline:auto}
+.clv-gift-benefits .why-clovecina-image img{object-fit:contain}
+@media(min-width:480px){.clv-gift-benefits{--clv-cols:2}}
+@media(min-width:992px){.clv-gift-benefits{--clv-cols:3}}
+@media(min-width:1440px){.clv-gift-benefits{--clv-cols:4}}
+@media(min-width:2200px){.clv-gift-benefits{--clv-cols:5}}
