@@ -23,10 +23,24 @@
     const right=html('<nav class="visible navigation-right clv-navigation-right" aria-label="Opinie i blog"><div class="navigation-in menu"><ul class="menu-level-1" role="menubar"></ul></div></nav>');
     const help=html('<a id="nvxt-header-contact" class="nvxt-contact-box" href="tel:+421907617851">'+contact+'</a>');
     const left=html('<div class="navigation-block"></div>');
+    const drawer=menu.parentElement;
+    const tools=html('<div class="navigation-in-group clv-menu-tools"></div>');
+    const register=$('.top-nav-button-register[href="/rejestracja/"]');
+    const origin=register?.parentElement;
+    if(register){
+      register.setAttribute('aria-label','Rejestracja');
+      const label=html('<span class="sr-only"></span>');
+      label.textContent=register.textContent;
+      register.replaceChildren(label);
+    }
+    if(login)login.setAttribute('aria-label','Zaloguj się');
     const screen=matchMedia('(min-width: 768px)');
     if(cart&&!cart.closest('.click-cart')){const group=html('<div class="click-cart"></div>');cart.before(group);group.append(cart)}
     function arrange(){
       if(screen.matches){
+        tools.remove();
+        if(register)origin.append(register);
+        help.id='nvxt-header-contact';
         top.prepend(left);left.append(btm);
         if(login)buttons.prepend(login);
         if(search){buttons.prepend(search);const input=$('input[type="search"],input[type="text"]',search);if(input)input.placeholder='Szukaj'}
@@ -34,10 +48,14 @@
         $('ul',right).append(...more);buttons.prepend(help,right)
       }else{
         top.parentElement.after(btm);left.remove();
-        if(login)buttons.prepend(login);
+        drawer.prepend(tools);
+        if(login)tools.append(login);
+        if(register)buttons.prepend(register);
         more.forEach(el=>el.classList.remove('splitted'));
-        if(search)top.insertBefore(search,buttons);
-        menu.append(...more);right.remove();help.remove()
+        if(search)tools.append(search);
+        menu.append(...more);right.remove();
+        help.id='nvxt-mobile-contact';
+        menu.after(help);
       }
     }
     arrange();screen.addEventListener('change',arrange);

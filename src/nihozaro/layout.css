@@ -51,13 +51,27 @@ body.type-product .basic-description .custom-add-to-cart button{border-radius:10
 @media(max-width:767px){
  .clv-product-contact{padding:10px;gap:7px}.clv-product-contact strong{font-size:14px}.clv-product-contact img{width:34px;height:34px}.clv-product-contact span{font-size:12px;padding:5px 7px}
  #header .click-cart{display:contents}
- #header .navigation-buttons>.top-nav-button-login{display:flex;align-items:center;justify-content:center}
+ /* The native mobile search field lives in the same drawer as on the SK site.
+    Its old trigger would otherwise cover the cart's tap target. */
+ #header:has(.clv-menu-tools .search) .navigation-buttons>a[data-target="search"]{display:none}
+ #header .navigation-buttons>.top-nav-button-register{display:flex;position:absolute;top:10px;right:70px;margin:0;padding:0;width:40px;height:40px;align-items:center;justify-content:center}
+ #header .clv-menu-tools{position:relative;align-items:center}
+ #header .clv-menu-tools .top-nav-button-login{padding:0;flex:none}
+ #header .clv-menu-tools .search{display:block;position:static;flex:1;min-width:0;margin-right:15px}
+ #header .clv-menu-tools .search form{position:static;width:100%;margin:0}
+ #header .clv-menu-tools fieldset{position:relative;margin:0;padding:0}
+ #header .clv-menu-tools .search input{padding-left:42px;width:100%}
+ #header .clv-menu-tools .searchWhisperer.active{top:100%;left:0;right:0;width:100%;margin:0;background:#fff}
+ #header #navigation .clv-menu-tools .clv-hints .searchWhisperer__product{padding:8px 0;gap:8px;font-size:14px;grid-template-columns:46px minmax(0,1fr) auto}
+ #header #navigation .clv-menu-tools .clv-hints .searchWhisperer__product__name{overflow-wrap:anywhere;white-space:normal}
+ #header #navigation .clv-mobile-app .top-navigation-tools__icon{width:44px;height:44px}
  .carousel-left-panel .extended-banner-texts{max-width:100%;padding-inline:12px}
  .carousel-left-panel .extended-banner-texts .extended-banner-text{font-size:clamp(23px,7vw,34px);line-height:1.13;text-wrap:balance;text-shadow:0 1px 5px #0007}
  .clv-xmas{top:5%;left:5%;font-size:clamp(10px,3.1cqw,15px)}
  .clv-slide:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#24150065);pointer-events:none}
 }
 @media(min-width:768px){
+ #header .navigation-in>.clv-mobile-app{display:none}
  #header .header-top .navigation-block .header-bottom{display:block!important}
  #header .clv-navigation-right,#header .clv-navigation-right .navigation-in{display:block!important;visibility:visible!important;width:auto;height:auto;overflow:visible}
  #header .clv-navigation-right .menu-level-1>li{display:list-item!important;visibility:visible!important;position:static;opacity:1}
