@@ -141,7 +141,7 @@ body.type-product .basic-description .custom-add-to-cart button{border-radius:10
  #header #navigation .clv-present>a b:before{display:none}
  #header .header-top .navigation-buttons>.search,#header .header-top .navigation-buttons>.search form,#header .header-top .navigation-buttons>.search input{width:92px!important;min-width:0!important;font-size:13px!important}
  #header .header-top .navigation-buttons>.search input{padding-right:2px!important}
- #header .header-top .navigation-buttons>.click-cart{max-width:46px}
+ #header .header-top .navigation-buttons>.click-cart{flex:0 0 60px}
  #header .header-top .navigation-buttons>.top-nav-button-login{margin:0!important}
  #header .header-top .navigation-buttons .clv-navigation-right{padding:0!important;margin-right:3px!important}
 }
@@ -185,7 +185,6 @@ body.type-product .basic-description .custom-add-to-cart button{border-radius:10
   .carousel-left-panel .extended-banner-text strong{max-width:100%}
 }
 @media(min-width:768px) and (max-width:991px){
-  #header .navigation-buttons .click-cart .cart-count{margin-left:6px}
   .carousel-left-panel .extended-banner-title{margin-top:clamp(5px,5vw - 32px,15px);font-size:min(1.9vw,18px)}
   .carousel-left-panel .extended-banner-texts .extended-banner-text{font-size:min(3.05vw,30px);line-height:1.15}
 }
