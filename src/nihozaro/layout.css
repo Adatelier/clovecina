@@ -210,7 +210,7 @@ body.id-716 #content .clv-gift-categories>li>a{
   border-radius:12px;background:#fff8df
 }
 body.id-716 #content .clv-gift-categories>li>a>.image{
-  display:block;flex:0 0 auto;width:100%;max-width:none;height:auto;aspect-ratio:.94;
+  display:block;flex:0 0 auto;width:100%;max-width:none;height:auto;aspect-ratio:.9;
   margin:0;overflow:hidden
 }
 body.id-716 #content .clv-gift-categories a>.image>img,#clv-gift-photos img{
@@ -218,6 +218,7 @@ body.id-716 #content .clv-gift-categories a>.image>img,#clv-gift-photos img{
 }
 body.id-716 #content .clv-gift-categories li:last-child .image>img{object-position:center bottom}
 body.id-716 #content .clv-gift-categories .text{
+  width:100%;max-width:84%;text-wrap:balance;
   display:block;padding:14px 10px;font-size:14pt;font-weight:700;line-height:1.2;
   overflow-wrap:anywhere;white-space:normal;height:auto;max-height:none;-webkit-line-clamp:unset
 }
