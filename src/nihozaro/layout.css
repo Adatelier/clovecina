@@ -34,6 +34,18 @@ body.type-product .basic-description .custom-add-to-cart button{border-radius:10
 .clv-product-contact img{width:46px;height:46px;object-fit:cover;border-radius:50%}
 .clv-product-contact strong{font:700 16px/1.2 GTSuperText-Bold,Georgia,serif}
 .clv-product-contact span{font-size:13px;border:1px solid #ded9ce;border-radius:99px;background:white;padding:7px 10px;margin-left:auto;white-space:nowrap}
+.p-detail-inner-header .ratings-and-brand .stars-wrapper .js-ratingDialogTrigger{padding:0 6px;min-height:22px;height:auto;line-height:1.35;font:inherit;color:inherit;text-decoration:underline}
+.type-product .p-detail-inner-header .stars-wrapper{flex-wrap:wrap}
+.type-product .clv-product-contact{color:#282219}
+.type-product .clv-product-contact span::before{font:13px clovecina;content:"\e914";margin-inline-end:7px}
+.type-product .p-image .carousel-control--product{border:0;padding:0;box-shadow:none;background:#fff3b7!important;color:#181818!important;border-radius:50%!important;z-index:3}
+.type-product .p-image .carousel-control--product:hover{background:#fbdf52!important}
+.type-product .p-image .carousel-control--product:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.type-product .p-image .p-main-image>img{border-radius:10px}
+.type-product .p-image .p-main-image{overflow:hidden;border-radius:10px}
+.type-product:not(.in-nihozaro-nastolatek) .p-final-price-wrapper .price-final-holder{color:#b66645}
+.type-category .flag-bestseller,.type-product .flag-bestseller,.type-index .flag-bestseller{color:#151515!important;background-color:#fbdf52!important}
+@media(min-width:768px){.type-product .clv-product-contact{padding:14px 20px;gap:14px}.type-product .clv-product-contact span{padding:8px 15px}}
 @media(max-width:767px){
  .clv-product-contact{padding:10px;gap:7px}.clv-product-contact strong{font-size:14px}.clv-product-contact img{width:34px;height:34px}.clv-product-contact span{font-size:12px;padding:5px 7px}
  #header .click-cart{display:contents}

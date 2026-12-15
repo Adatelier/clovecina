@@ -79,9 +79,33 @@
       if(banner.classList.contains('position--benefitHomepage')&&!$('.benefits-heading',banner))banner.prepend(html('<div class="homepage-group-title homepage-group-title--centered h4 quote-char benefits-heading">Nihozaro<br><strong>uratowało nasz związek</strong></div>'))
     }
   }
+  function gallery(){
+    const main=$('.p-image'),strip=$('.p-thumbnails');
+    if(!main||!strip||strip.querySelectorAll('a.p-thumbnail').length<2||$('.carousel-control--product',main))return;
+    document.body.classList.add('has-detail-product-arrows');
+    for(const [delta,side,label] of [[-1,'left','Poprzednie zdjęcie'],[1,'right','Następne zdjęcie']]){
+      const arrow=html('<button type="button" class="carousel-control carousel-control--product '+side+'" aria-label="'+label+'"></button>');
+      arrow.addEventListener('click',ev=>{
+        ev.stopPropagation();
+        const photos=[...strip.querySelectorAll('a.p-thumbnail:not(.show360image)')];
+        if(photos.length<2)return;
+        const active=Math.max(0,photos.findIndex(el=>el.classList.contains('highlighted')));
+        const next=photos[(active+delta+photos.length)%photos.length];
+        next.click();
+        const r=next.getBoundingClientRect(),v=strip.getBoundingClientRect();
+        if(r.right>v.right+1||r.left<v.left-1){
+          const dir=r.right>v.right+1?'.thumbnail-next':'.thumbnail-prev';
+          const control=$(dir,strip.closest('.p-thumbnails-wrapper')||strip);
+          if(control)control.click();
+        }
+      });
+      main.append(arrow)
+    }
+  }
   function detail(){
     const form=$('#product-detail-form'),short=$('.p-data-wrapper .p-short-description');
     if(!form||!short)return;
+    gallery();
     if(!short.closest('.p-short-description-block')){
       const wrapper=html('<div class="p-short-description-block"></div>');
       short.before(wrapper);wrapper.append(short);short.id='clv-short-body';
