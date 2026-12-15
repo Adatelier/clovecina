@@ -66,33 +66,70 @@
     if(heading&&heading.innerText.trim()==='Gry karciane do rozmów')heading.classList.add('sr-only');
     const products=$('.in-index .products-wrapper');
     if(products&&!$('.btn-link-fill',products))products.append(html('<div class="text-center txt-c margin-top-2"><a class="btn-link-fill" href="'+shop+'">Poznaj wszystkie produkty</a></div>'));
-    initHomeCards();
   }
-  function initHomeCards(){
+  // Keep the discount and its rounding identical to Shoptet, including after filtering.
+  function productLabels(){
+    for (const product of document.querySelectorAll('.product .p')) {
+      const image=$('a.image',product);
+      if(!image)continue;
+      const amount=$('.prices .price-save',product)?.textContent.replace(/[()]/g,'').trim();
+      const old=$('.prices .price-standard',product);
+      let flag=$('.clv-pl-discount',image);
+      if (!old||!amount||!/^[-–−]?\s*\d+(?:[,.]\d+)?\s*%$/.test(amount)){
+        if(flag){flag.remove();product.closest('.product').classList.remove('has-discount')}
+        continue;
+      }
+      if(!flag){
+        if($('.flag-discount',image))continue;
+        const group=$('.flags-extra',image)||html('<div class="flags flags-extra"></div>');
+        flag=html('<span class="flag flag-discount clv-pl-discount"><strong></strong></span>');
+        group.append(flag);
+        if(!group.parentElement)image.append(group);
+        product.closest('.product').classList.add('has-discount');
+      }
+      const value=$('strong',flag);
+      if(value.textContent!==amount){
+        value.textContent=amount;
+        flag.setAttribute('aria-label','Rabat '+amount);
+      }
+    }
+  }
+  function initStrips(){
+    if(!$('#clv-pytania,#clv-opinie-graczy,.clv-gift-benefits,.clv-partner-page .swiper-container'))return;
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const mobile=matchMedia('(max-width:767px)');
     const panels=new Map();
     const observer='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
-      entries.forEach(entry=>panels.get(entry.target)?.(entry.isIntersecting));
+      entries.forEach(entry=>panels.get(entry.target)?.visible(entry.isIntersecting));
     },{threshold:0.15}) : null;
-    for (const [selector,questions] of [['#clv-pytania .card-style',true],['#clv-opinie-graczy .clv-opinions',false]]){
-      const strip=$(selector);
-      if(!strip||strip.childElementCount<2)continue;
-      const controls=html('<div class="clv-slider-actions" role="group" aria-label="'+(questions?'Wybierz pytanie':'Przewijaj opinie')+'"></div>');
+    function connect(strip,kind,label,prev,next){
+      if(!strip || panels.has(strip))return;
+      const cards=[...($('.swiper-wrapper',strip)||strip).children];
+      if(cards.length<2)return;
+      const questions=kind==='questions',partners=kind==='logos',photos=kind==='photos';
+      const controls=html('<div class="clv-slider-actions" role="group" aria-label="'+label+'"></div>');
       strip.after(controls);
-      let timer,visible=false,paused=false;
-      const cards=[...strip.children];
+      let timer,visible=false,paused=false,hover=false;
       const step=()=>cards[1].offsetLeft-cards[0].offsetLeft;
       function move(index){
         const x=step()*index, end=strip.scrollWidth-strip.clientWidth;
         strip.scrollTo({left:x<0?end:strip.scrollLeft>=end-1&&x>end+1?0:Math.min(x,end),behavior:reduced.matches?'instant':'smooth'});
       }
-      function shift(dir){const w=step();if(w>0)move(Math.round(strip.scrollLeft/w)+dir)}
+      function shift(dir){
+        if(photos){
+          const end=strip.scrollWidth-strip.clientWidth;
+          const pos=cards.map(el=>Math.min(end,el.offsetLeft-cards[0].offsetLeft));
+          const left=dir>0 ? pos.find(x=>x>strip.scrollLeft+2)??0 : pos.reverse().find(x=>x<strip.scrollLeft-2)??end;
+          strip.scrollTo({left,behavior:reduced.matches?'instant':'smooth'});
+        }else{
+          const w=step();if(w>0)move(Math.round(strip.scrollLeft/w)+dir)
+        }
+      }
       const pause=html('<button type="button" class="clv-slider-pause" aria-label="Wstrzymaj przewijanie">Ⅱ</button>');
       function schedule(){
         clearTimeout(timer);
-        if(visible&&!paused&&!document.hidden&&!reduced.matches&&(!questions||mobile.matches)&&strip.scrollWidth>strip.clientWidth+1){
-          timer=setTimeout(()=>{shift(1);schedule()},4000)
+        if(visible&&!hover&&!paused&&!document.hidden&&!reduced.matches&&(!questions||mobile.matches)&&strip.scrollWidth>strip.clientWidth+1){
+          timer=setTimeout(()=>{shift(1);schedule()},partners?5000:4000)
         }
       }
       function stop(value){
@@ -110,9 +147,8 @@
           const i=Math.round(strip.scrollLeft/Math.max(1,strip.clientWidth));
           if(current!==i&&dots[i]){dots[current].setAttribute('aria-current','false');dots[i].setAttribute('aria-current','true');current=i}
         },{passive:true});
-        mobile.addEventListener('change',schedule)
       }else{
-        for(const [delta,title,icon] of [[-1,'Poprzednia opinia','‹'],[1,'Następna opinia','›']]){
+        for(const [delta,title,icon] of [[-1,prev,'‹'],[1,next,'›']]){
           const btn=html('<button type="button" aria-label="'+title+'">'+icon+'</button>');
           btn.addEventListener('click',()=>{stop(true);shift(delta)});controls.append(btn)
         }
@@ -120,9 +156,27 @@
       if(observer)controls.append(pause);
       pause.addEventListener('click',()=>stop(!paused));
       for(const event of ['pointerdown','keydown','focusin'])strip.addEventListener(event,()=>stop(true),{passive:true});
-      strip.addEventListener('mouseenter',()=>clearTimeout(timer));strip.addEventListener('mouseleave',schedule);
-      document.addEventListener('visibilitychange',schedule);reduced.addEventListener('change',schedule);
-      panels.set(strip,active=>{visible=active;schedule()});observer?.observe(strip);
+      strip.addEventListener('mouseenter',()=>{hover=true;schedule()});
+      strip.addEventListener('mouseleave',()=>{hover=false;schedule()});
+      panels.set(strip,{visible(active){visible=active;schedule()},schedule});
+      observer?.observe(strip);
+    }
+    const sync=()=>panels.forEach(panel=>panel.schedule());
+    document.addEventListener('visibilitychange',sync);
+    reduced.addEventListener('change',sync);mobile.addEventListener('change',sync);
+    connect($('#clv-pytania .card-style'),'questions','Wybierz pytanie');
+    connect($('#clv-opinie-graczy .clv-opinions'),'reviews','Przewijaj opinie','Poprzednia opinia','Następna opinia');
+    connect($('.clv-partner-page .js-slider-image-gallery'),'photos','Zdjęcia z restauracji','Poprzednie zdjęcie','Następne zdjęcie');
+    connect($('.clv-partner-page :is(.js-slider-brands,.js-slider-magazine-gastro)'),'logos','Partnerzy','Poprzedni partner','Następny partner');
+    function categoryStrip(){
+      for(const [node,ctrl] of panels)if(!node.isConnected){
+        ctrl.visible(false);observer?.unobserve(node);panels.delete(node)
+      }
+      connect($('.clv-gift-benefits'),'facts','Dlaczego Nihozaro?','Poprzedni powód','Następny powód');
+    }
+    if($('.clv-gift-benefits')){
+      categoryStrip();
+      for(const ev of ['ShoptetDOMContentLoaded','ShoptetDOMPageContentLoaded'])document.addEventListener(ev,categoryStrip)
     }
   }
   function benefits(){
@@ -228,6 +282,29 @@
   function refreshCategory(){
     const body=$('.type-category #content-wrapper>.content-wrapper-in');
     if(!body)return;
+    const list=$('.category-top .subcategories',body);
+    if(list&&document.body.classList.contains('id-707')){
+      // The same two subcategories are already in the Shoptet category navigation.
+      const menu=[...body.querySelectorAll('aside .categories a')].map(a=>a.pathname);
+      const links=[...list.querySelectorAll('a')];
+      if(links.length===2&&links.every(a=>menu.includes(a.pathname)))list.remove();
+    }
+    const gifts=$('#clv-gift-photos',body);
+    if(list&&gifts&&document.body.classList.contains('id-716')){
+      const pictures=[...gifts.querySelectorAll('a')];
+      const links=[...list.querySelectorAll('a')];
+      if(pictures.length===3&&links.length===3&&links.every(a=>pictures.some(p=>p.pathname===a.pathname&&$('img',p)))){
+        for(const a of links){
+          const picture=pictures.find(p=>p.pathname===a.pathname);
+          const slot=$('.image',a)||html('<span class="image"></span>');
+          slot.replaceChildren($('img',picture));a.prepend(slot)
+        }
+        list.classList.add('with-image','clv-gift-categories');
+        const perex=gifts.closest('.category-perex');
+        gifts.remove();
+        if(perex&&!perex.textContent.trim()&&!perex.querySelector('img,iframe,a,video'))perex.remove();
+      }
+    }
     const heading=$('.category-top h1.category-title',body);
     if(heading){
       const current=$('#content-wrapper>h1.category-title');
@@ -251,6 +328,61 @@
     refreshCategory();
     for(const ev of ['ShoptetDOMContentLoaded','ShoptetDOMPageContentLoaded'])document.addEventListener(ev,refreshCategory)
   }
-  function run(){header();home();benefits();detail();categories();bottom()}
+  // Only the existing partner video links. Product embeds keep the original lazy player.
+  function videoGallery(){
+    const root=$('.clv-partner-page');
+    if(!root||!window.HTMLDialogElement)return;
+    const links=[...root.querySelectorAll('.js-gallery a.js-gallery-item[href]')].filter(a=>/^https:\/\/youtu\.be\/[\w-]{11}$/.test(a.href));
+    if(!links.length)return;
+    let dialog,active;
+    function show(i){
+      active=(i+links.length)%links.length;
+      const link=links[active],caption=link.textContent.trim();
+      const frame=document.createElement('iframe');
+      frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen=true;
+      frame.referrerPolicy='strict-origin-when-cross-origin';
+      frame.title='Film – '+caption;
+      frame.src='https://www.youtube-nocookie.com/embed/'+link.pathname.slice(1)+'?autoplay=1&hl=pl&rel=0';
+      $('.clv-player',dialog).replaceChildren(frame);
+      $('#clv-film-name',dialog).textContent=caption;
+      $('.clv-film-count',dialog).textContent=(active+1)+' / '+links.length;
+      $('a',dialog).href=link.href;
+    }
+    function create(){
+      dialog=html(`<dialog class="clv-films" aria-labelledby="clv-film-name">
+        <div class="clv-film-top"><strong id="clv-film-name" aria-live="polite"></strong>
+          <button type="button" class="clv-close" aria-label="Zamknij film" autofocus>×</button></div>
+        <div class="clv-player"></div>
+        <div class="clv-film-controls">
+          <button type="button" class="clv-prev" aria-label="Poprzedni film">‹</button>
+          <span class="clv-film-count"></span>
+          <button type="button" class="clv-next" aria-label="Następny film">›</button>
+          <a target="_blank" rel="noopener noreferrer">Otwórz w YouTube</a>
+        </div></dialog>`);
+      document.body.append(dialog);
+      $('.clv-close',dialog).addEventListener('click',()=>dialog.close());
+      $('.clv-prev',dialog).addEventListener('click',()=>show(active-1));
+      $('.clv-next',dialog).addEventListener('click',()=>show(active+1));
+      dialog.addEventListener('keydown',e=>{
+        if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(active+(e.key==='ArrowRight'?1:-1))}
+      });
+      dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+      dialog.addEventListener('close',()=>$('.clv-player',dialog).replaceChildren());
+    }
+    links.forEach((link,i)=>{
+      link.setAttribute('aria-haspopup','dialog');
+      link.addEventListener('click',e=>{
+        if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+        if(!dialog)create();
+        dialog.showModal();
+        e.preventDefault();show(i)
+      })
+    });
+  }
+  function run(){
+    header();home();benefits();detail();categories();bottom();productLabels();initStrips();videoGallery();
+    for(const ev of ['ShoptetDOMContentLoaded','ShoptetDOMPageContentLoaded'])document.addEventListener(ev,productLabels)
+  }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()
 })();

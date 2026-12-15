@@ -243,6 +243,65 @@ body.type-product .basic-description .custom-add-to-cart button{border-radius:10
 }
 @media(prefers-reduced-motion:reduce){.clv-slider-actions .clv-slider-pause{display:none}}
 
+/* The native list is filled with the localized images from this category's editor. */
+body.id-716 #content .clv-gift-categories, #clv-gift-photos{
+  display:grid!important;grid-template-columns:minmax(0,1fr);gap:12px;padding:0;
+}
+body.id-716 #content .clv-gift-categories>li{
+  width:auto!important;max-width:none!important;padding:0!important;margin:0!important
+}
+body.id-716 #content .clv-gift-categories>li>a{
+  display:flex;flex-direction:column;justify-content:flex-start;height:100%;overflow:hidden;
+  border-radius:12px;background:#fff8df
+}
+body.id-716 #content .clv-gift-categories>li>a>.image{
+  display:block;flex:0 0 auto;width:100%;max-width:none;height:auto;aspect-ratio:.94;
+  margin:0;overflow:hidden
+}
+body.id-716 #content .clv-gift-categories a>.image>img,#clv-gift-photos img{
+  display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;margin:0
+}
+body.id-716 #content .clv-gift-categories li:last-child .image>img{object-position:center bottom}
+body.id-716 #content .clv-gift-categories .text{
+  display:block;padding:14px 10px;font-size:14pt;font-weight:700;line-height:1.2;
+  overflow-wrap:anywhere;white-space:normal;height:auto;max-height:none;-webkit-line-clamp:unset
+}
+@media(min-width:681px){
+  body.id-716 #content .clv-gift-categories,#clv-gift-photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+}
+.js-slider-why-us .swiper-slide>a{display:block;position:relative;height:100%}
+.js-slider-why-us .swiper-slide:after{pointer-events:none}
+.js-slider-why-us .why-us-text-block{text-shadow:0 1px 5px #231705b5}
+.js-slider-why-us .why-us-text-block .flag{text-shadow:none}
+@media(max-width:767px){
+  .hp-why-us-section .js-slider-why-us .swiper-slide>a{aspect-ratio:744/1000;height:auto}
+  .hp-why-us-section .js-slider-why-us .swiper-slide>a .why-us-text-block{bottom:30px;right:20px}
+}
+@media(min-width:768px){
+  #clv-pytania .card-style img{width:100%;height:auto}
+}
+.clv-gift-benefits,.clv-partner-page .swiper-container:has(+.clv-slider-actions){scrollbar-width:none}
+.clv-gift-benefits+.clv-slider-actions,.clv-partner-page .clv-slider-actions{margin-top:5px}
+@media(min-width:768px){.clv-partner-page .js-slider-image-gallery+.clv-slider-actions{display:none}}
+.clv-films{
+  border:none;padding:0;background:#191a19;color:white;border-radius:14px;
+  width:min(94vw,1050px,calc((100dvh - 130px)*16/9));max-width:96vw;
+  margin:auto;overflow:auto;box-shadow:0 10px 40px #0006;overscroll-behavior:contain
+}
+.clv-films::backdrop{background:#121412dc}
+.clv-films .clv-player{position:relative;aspect-ratio:16/9;background:#080808}
+.clv-films .clv-player iframe{border:0;display:block;width:100%;height:100%;position:absolute;inset:0}
+.clv-film-top,.clv-film-controls{display:flex;align-items:center;gap:6px;padding:6px 12px}
+.clv-film-top strong{font:500 clamp(16px,2.4vw,23px)/1.2 GTSuperText-Medium,Georgia,serif;padding-left:4px}
+.clv-films button{font:28px/1 Arial,sans-serif;background:transparent;color:inherit;padding:0;flex:0 0 42px;border:0;border-radius:50%;height:42px;cursor:pointer}
+.clv-films .clv-close,.clv-film-controls a{margin-left:auto}
+.clv-films button:hover{background:#fbdf52;color:#191a19}
+.clv-films :is(button,a):focus-visible{outline:2px solid #fbdf52;outline-offset:1px}
+.clv-film-controls{font-size:14px}
+.clv-film-controls a{color:#fbdf52;text-decoration:underline;text-underline-offset:3px}
+body:has(.clv-films[open]){overflow:hidden}
+@media(max-height:430px){.clv-film-top,.clv-film-controls{padding:1px 6px}}
+
 /* Same table geometry as the SK selection, with room for Polish titles and PLN. */
 .clv-offer-panel[hidden]{display:none!important}
 .clv-offer-panel{box-sizing:border-box;width:100%;margin:20px 0 0;padding:0 12px;border:1px solid #f2f2f2;box-shadow:0 0 8px #0000001a;color:#161616;background:#fff;text-align:left}
