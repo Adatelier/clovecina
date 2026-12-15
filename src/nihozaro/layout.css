@@ -101,7 +101,11 @@ body.type-product .basic-description .custom-add-to-cart button{border-radius:10
  .clv-side-toggle{display:flex;align-items:center;justify-content:space-between;line-height:1.3;text-align:left;width:100%;min-height:44px;background:white;border:0;border-bottom:1px solid #e8e3d8;padding:8px 4px;color:#242422;font:500 17px/1.3 GTSuperText-Medium,Georgia,serif}
  .clv-side-toggle::after{content:"+";font:22px/1 sans-serif;margin-inline-end:6px}
  .clv-side-toggle[aria-expanded=true]::after{content:"−"}
- .clv-side-toggle[aria-expanded=false]+.box,.clv-side-toggle[aria-controls="clv-side-filters"]:not(:has(+.box-filters .filters-wrapper)){display:none!important}
+ .clv-side-toggle[aria-expanded=false]+.box,
+ .type-category:has(.clv-side-toggle[aria-controls=filters][aria-expanded=false]) #filters-wrapper,
+ .type-category:not(:has(.filters-wrapper #filters)) .clv-side-toggle[aria-controls=filters]{display:none!important}
+ .type-category .subcategories li a .text{-webkit-line-clamp:unset!important;white-space:normal!important;height:auto!important;max-height:none!important;overflow-wrap:anywhere;line-height:1.15!important}
+ .type-category .subcategories li a{min-height:110px}
  .clv-side-toggle[aria-expanded=true]+.box-filters{margin-block:12px}
 }
 @media(min-width:768px) and (max-width:991px){

@@ -130,7 +130,7 @@
       if(!box||box.previousElementSibling?.classList.contains('clv-side-toggle'))continue;
       const button=html('<button type="button" class="clv-side-toggle" aria-expanded="false">'+text+'</button>');
       if(!box.id)box.id='clv-side-'+name;
-      button.setAttribute('aria-controls',box.id);
+      button.setAttribute('aria-controls',name==='filters'?'filters':box.id);
       button.addEventListener('click',()=>button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true')));
       box.before(button)
     }
