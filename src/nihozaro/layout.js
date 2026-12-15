@@ -426,15 +426,18 @@
     }
     if(list.children.length)return list;
   }
+  const pendingCarts=new WeakSet();
   async function emptyCartGames(){
     const fallback=$('.cart-empty .row.empty-cart-boxes');
-    if(!fallback)return;
+    if(!fallback||pendingCarts.has(fallback))return;
+    pendingCarts.add(fallback);
     try{
       const list=await nativeGames(true);
       if(!list||!fallback.isConnected||!fallback.closest('.cart-empty'))return;
       fallback.replaceWith(html('<h2>Wybierz coś dla siebie</h2>'),list);
       productLabels();
     }catch{ /* Keep the native category links and search on failure. */ }
+    finally{pendingCarts.delete(fallback)}
   }
   function article(){
     const detail=$('.type-post .news-item-detail'), title=detail&&$('header h1',detail);
@@ -472,6 +475,10 @@
   function run(){
     header();home();benefits();detail();categories();bottom();productLabels();initStrips();videoGallery();blogCards();article();emptyCartGames();
     if($('.type-posts-listing'))document.addEventListener('ShoptetDOMPageContentLoaded',blogCards);
+    if(location.pathname==='/koszyk/'){
+      document.addEventListener('ShoptetDOMCartContentLoaded',emptyCartGames);
+      document.addEventListener('ShoptetCartUpdated',emptyCartGames);
+    }
     for(const ev of ['ShoptetDOMContentLoaded','ShoptetDOMPageContentLoaded'])document.addEventListener(ev,productLabels)
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run()
