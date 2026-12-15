@@ -23,6 +23,13 @@
 @keyframes clv-words{0%,24%,100%{opacity:0;transform:rotateX(90deg)}3%,21%{opacity:1;transform:rotateX(0)}}
 @media(prefers-reduced-motion:reduce){.clv-publications .swiper-wrapper,.clv-changing span{animation:none}.clv-changing span:first-child{opacity:1}}
 .benefitBanner .benefitBanner__img{object-fit:contain}
+/* Match the original artwork's display size while keeping the high-density source. */
+@media(min-width:992px){
+  .benefitBanner__img:is([data-src*="/nhpl-benefit-25."],[src*="/nhpl-benefit-25."]){width:97px;height:83px}
+  .benefitBanner__img:is([data-src*="/nhpl-benefit-26."],[src*="/nhpl-benefit-26."]){width:108px;height:85px}
+  .benefitBanner__img:is([data-src*="/nhpl-benefit-27."],[src*="/nhpl-benefit-27."]){width:84px;height:83px}
+  .benefitBanner__img:is([data-src*="/nhpl-benefit-28."],[src*="/nhpl-benefit-28."]){width:121px;height:83px}
+}
 .hp-why-us-section .js-slider-why-us .swiper-slide a>img{object-fit:cover}
 body.type-product :is(.basic-description,.p-short-description){font-size:14pt!important}
 body.type-product .p-short-description.full-text{display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;height:auto!important;max-height:none!important}
