@@ -168,6 +168,27 @@ body.type-product .basic-description .custom-add-to-cart button{border-radius:10
   font:500 11.5px/1.1 GTSuperText-Medium,Georgia,serif
 }
 .clv-hero-label b{display:block;font:400 22px/1.15 GTSuperText-Regular,Georgia,serif;margin-bottom:3px}
+/* Leave the account and cart controls fully usable on compact screens. */
+@media(max-width:389px){
+  #header .container.navigation-wrapper>.site-name{
+    width:min(37vw,140px);padding-left:0;left:min(50%,calc(100% - 190px))
+  }
+  #header .site-name a,#header .site-name a img{width:100%;height:auto}
+}
+@media(max-width:359px){
+  .carousel-left-panel .carousel-image.clv-hero-label{
+    width:44vw;height:22vw;padding-top:5vw;font-size:3.05vw
+  }
+  .clv-hero-label b{font-size:5.7vw;margin-bottom:2px}
+}
+@media(max-width:767px){
+  .carousel-left-panel .extended-banner-text strong{max-width:100%}
+}
+@media(min-width:768px) and (max-width:991px){
+  #header .navigation-buttons .click-cart .cart-count{margin-left:6px}
+  .carousel-left-panel .extended-banner-title{margin-top:clamp(5px,5vw - 32px,15px);font-size:min(1.9vw,18px)}
+  .carousel-left-panel .extended-banner-texts .extended-banner-text{font-size:min(3.05vw,30px);line-height:1.15}
+}
 #clv-pytania,#clv-opinie-graczy{scroll-margin-top:90px}
 #clv-opinie-graczy .js-slider-group{max-width:100vw}
 #clv-opinie-graczy .clv-opinions{
